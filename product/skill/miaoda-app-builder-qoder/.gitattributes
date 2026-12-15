@@ -1,0 +1,7 @@
+# Preserve the LF bytes of the six files shipped in the official Qoder ZIP.
+/.qoder-plugin/plugin.json text eol=lf
+/.qoder/marketplace.json text eol=lf
+/SKILL.md text eol=lf
+/requirements.txt text eol=lf
+/scripts/miaoda_api.py text eol=lf
+/scripts/miaoda_runtime.py text eol=lf

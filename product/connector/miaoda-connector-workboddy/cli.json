@@ -1,0 +1,47 @@
+{
+  "runtime": {
+    "type": "node",
+    "version": ">=18"
+  },
+  "versionCheck": {
+    "command": {
+      "darwin": "miaoda --version",
+      "linux": "miaoda --version",
+      "win32": "miaoda.cmd --version"
+    },
+    "minVersion": "1.0.4",
+    "versionPattern": "(\\d+\\.\\d+\\.\\d+)"
+  },
+  "init": {
+    "darwin": "npm i -g miaoda-cli",
+    "linux": "npm i -g miaoda-cli",
+    "win32": "npm i -g miaoda-cli"
+  },
+  "auth": {
+    "darwin": "miaoda login",
+    "linux": "miaoda login",
+    "win32": "miaoda.cmd login"
+  },
+  "unAuth": {
+    "darwin": "miaoda logout",
+    "linux": "miaoda logout",
+    "win32": "miaoda.cmd logout"
+  },
+  "status": {
+    "darwin": "miaoda status",
+    "linux": "miaoda status",
+    "win32": "miaoda.cmd status"
+  },
+  "npmRegistries": [
+    "https://registry.npmmirror.com",
+    "https://registry.npmjs.org"
+  ],
+  "authUrlDomain": "www.miaoda.cn",
+  "authDeviceFlow": {
+    "uriPattern": "(https?://[^\\s]*/device/activate[^\\s]*)",
+    "codeEmbeddedInUri": true,
+    "defaultExpiresInSeconds": 600
+  },
+  "minWorkbuddyVersion": "5.0.0",
+  "statusMatch": "Logged in"
+}

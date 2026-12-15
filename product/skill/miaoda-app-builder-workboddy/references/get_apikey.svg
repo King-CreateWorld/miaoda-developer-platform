@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="title description">
+  <title id="title">如何在秒哒获取 API_KEY 并配置到 WorkBuddy</title>
+  <desc id="description">秒哒 API_KEY 配置教程。主标题、插画、步骤卡片和界面示意均由 SVG 文本和矢量图形绘制。</desc>
+  
+  
+  <defs>
+    <linearGradient id="paper-field" x2="100%" y2="100%"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#f3f3f1"/></linearGradient>
+    <linearGradient id="brand-pink" gradientUnits="userSpaceOnUse" x1="25" y1="39" x2="34" y2="72">
+      <stop stop-color="#de49c9"/><stop offset=".43" stop-color="#ff3f9d"/><stop offset="1" stop-color="#ff9382"/>
+    </linearGradient>
+    <linearGradient id="brand-blue" gradientUnits="userSpaceOnUse" x1="32" y1="74" x2="70" y2="25">
+      <stop stop-color="#17c7f0"/><stop offset=".37" stop-color="#699bff"/><stop offset=".78" stop-color="#0664ff"/><stop offset="1" stop-color="#4649ff"/>
+    </linearGradient>
+    <linearGradient id="brand-violet" gradientUnits="userSpaceOnUse" x1="54" y1="47" x2="87" y2="72">
+      <stop stop-color="#0e58ef"/><stop offset=".52" stop-color="#3659ef"/><stop offset="1" stop-color="#7965ff"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="90%" y2="95%"><stop stop-color="#f9fbff"/><stop offset=".47" stop-color="#ffffff"/><stop offset=".77" stop-color="#e5ebf6"/><stop offset="1" stop-color="#a1adc3"/></linearGradient>
+    <linearGradient id="visor" x2="100%" y2="90%"><stop stop-color="#345eff"/><stop offset=".4" stop-color="#1831bf"/><stop offset=".8" stop-color="#234ce6"/><stop offset="1" stop-color="#18abef"/></linearGradient>
+    <linearGradient id="glove" x2="100%" y2="100%"><stop stop-color="#6388ff"/><stop offset=".55" stop-color="#3457e8"/><stop offset="1" stop-color="#132c98"/></linearGradient>
+    <linearGradient id="orbit" x2="100%" y2="90%"><stop stop-color="#2441df"/><stop offset="1" stop-color="#a0b8ff"/></linearGradient>
+    <linearGradient id="landing-field" x1="0%" y1="0%" x2="64%" y2="100%"><stop offset=".15" stop-color="#fff"/><stop offset=".55" stop-color="#fff0e9"/><stop offset="1" stop-color="#fff9ec"/></linearGradient>
+    <linearGradient id="glass-top" x2="100%" y2="100%"><stop stop-color="#fdfdff"/><stop offset=".47" stop-color="#ffe5b3"/><stop offset="1" stop-color="#ef7b5a"/></linearGradient>
+    <linearGradient id="glass-side" x2="100%" y2="85%"><stop stop-color="#ffca86"/><stop offset=".6" stop-color="#ed775e"/><stop offset="1" stop-color="#f9dfc3"/></linearGradient>
+    <linearGradient id="glass-tile" x2="100%" y2="95%"><stop stop-color="#fff1ba"/><stop offset=".47" stop-color="#ffc159"/><stop offset="1" stop-color="#e85236"/></linearGradient>
+    <radialGradient id="landing-haze"><stop stop-color="#ffd49c" stop-opacity=".58"/><stop offset="1" stop-color="#ffedd9" stop-opacity="0"/></radialGradient>
+    <linearGradient id="night" x2="70%" y2="100%"><stop stop-color="#040611"/><stop offset=".54" stop-color="#080d27"/><stop offset="1" stop-color="#020510"/></linearGradient>
+    <linearGradient id="night-tower" x2="0%" y2="100%"><stop stop-color="#2547ba"/><stop offset="1" stop-color="#08112d"/></linearGradient>
+    <linearGradient id="chat-blue" x2="100%" y2="100%"><stop stop-color="#edf2ff"/><stop offset="1" stop-color="#d8e3ff"/></linearGradient>
+    <clipPath id="robot-clip"><rect x="1268" y="10" width="384" height="194"/></clipPath>
+    <clipPath id="landing-clip"><rect x="44" y="364" width="325" height="476" rx="14"/></clipPath>
+    <clipPath id="contest-clip"><rect x="612" y="479" width="163" height="224" rx="9"/></clipPath>
+    <g id="brand-glyph" transform="translate(0 20) scale(.30) translate(-9 -72)">
+      <path d="M9 57.5C9 46.7 17.2 38 28.5 38H36V72H13.7C11 72 9 69.9 9 67.4Z" fill="url(#brand-pink)"/>
+      <path d="M23.1 72C25 71.1 26 69.4 26 66.8V53.3C26 37.1 39.5 24 55.9 24 72.9 24 87 37.7 87 54.7V66.6C87 69.6 84.6 72 81.6 72H65C60.9 72 58 68.3 58 64.1V58.4C58 55.9 56.9 54.3 55 54.3 53 54.3 51.9 56 51.9 58.4V64.9C51.9 68.9 49 72 44.9 72Z" fill="url(#brand-blue)"/>
+      <path d="M52 57.2C53.4 48.6 60.6 42.1 69.4 42.1 79.1 42.1 87 50.1 87 59.9V66.6C87 69.6 84.6 72 81.6 72H65C60.9 72 58 68.3 58 64.1V58.4C58 55.9 56.9 54.3 55 54.3 53.6 54.3 52.5 55.3 52 57.2Z" fill="url(#brand-violet)"/>
+    </g>
+    <path id="sparkle" d="M0-16C2-5 5-2 16 0 5 2 2 5 0 16-2 5-5 2-16 0-5-2-2-5 0-16Z"/>
+    <g id="eye-glyph" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 5Q7-4 14 5 7 14 0 5Z"/><circle cx="7" cy="5" r="2.5"/></g>
+    <g id="copy-glyph" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="3" width="8" height="10" rx="1.5"/><path d="M8 1H2a1 1 0 0 0-1 1v7"/></g>
+    <g id="refresh-glyph" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5a5.3 5.3 0 1 0 .2 5M12 1v4H8"/></g>
+  </defs>
+  <rect width="1672" height="941" fill="url(#paper-field)"/>
+  <g id="heading" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+    <g font-style="italic" fill="#111111">
+    <text x="46" y="101" font-size="56" font-weight="900" fill="#111111">如何在秒哒获取</text>
+    <text x="0" y="101" transform="translate(468 0) scale(.94 1)" font-size="64" font-weight="900" fill="#233bd6">API_KEY</text>
+    <text x="739" y="101" font-size="56" font-weight="900" fill="#111111">并配置到</text>
+    <text x="0" y="101" transform="translate(985 0) scale(.84 1)" font-size="64" font-weight="900" fill="#111111">WorkBuddy</text>
+    </g>
+  </g>
+  <g id="workboddy-robot" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+    <g clip-path="url(#robot-clip)">
+    <path d="M1274 193C1304 139 1415 111 1511 100c60-7 112 4 132 41" fill="none" stroke="url(#orbit)" stroke-width="2.3"/>
+    <path d="M1411 187c47 16 149 6 177-13s-38-37-100-28c53-20 126-9 126 16 1 39-109 66-186 45z" fill="url(#orbit)"/>
+    <use href="#sparkle" xlink:href="#sparkle" transform="translate(1387 44) scale(0.82)" fill="#f12613"/>
+    <use href="#sparkle" xlink:href="#sparkle" transform="translate(1609 58) scale(1.15)" fill="#f6b600"/>
+    <path d="M1437 131c-19 1-26-3-36-14l-11-13-15 19c10 20 25 33 52 34z" fill="url(#metal)" stroke="#9298c8" stroke-width="1.2"/>
+    <path d="M1373 108c8-9 23-10 29-2 7 8 4 15-5 23-8 7-17 8-21 1-4-6-8-15-3-22z" fill="url(#visor)" stroke="#223fb5" stroke-width="1.4"/>
+    <path d="M1358 103c-7-4-11-10-6-13 3-2 8 2 12 5l-11-14c-3-5 3-9 7-5l12 11-9-13c-3-5 3-9 7-5l10 13-5-12c-2-6 4-8 8-3l10 16c1-7 6-10 10-7 4 2 4 9 3 17-2 14-10 25-23 27-11 2-19-10-25-17z" fill="url(#glove)" stroke="#1c379a" stroke-width="1.6"/>
+    <path d="m1360 95 10 8m-3-19 10 11m1-12 8 12m7-12c3 5 3 9 0 13" fill="none" stroke="#2441a6" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M1434 134c13-12 31-14 58-12 30 2 43 13 49 37l8 35c-30 22-98 24-126 3-7-4-4-18 0-30z" fill="url(#metal)" stroke="#8e94bb" stroke-width="1.5"/>
+    <path d="M1423 191c31 12 77 16 120 1l4 22h-125z" fill="url(#visor)"/>
+    <path d="M1515 161c1-18 12-27 22-24 14 5 20 18 24 32l-28 16c-11-3-18-12-18-24z" fill="url(#metal)" stroke="#7777aa" stroke-width="1.3"/>
+    <path d="M1533 177c10-9 23-14 32-12 10 3 13 20 11 37l-46 14-5-18c-1-8 3-16 8-21z" fill="url(#glove)" stroke="#283e9c" stroke-width="1.4"/>
+    <path d="M1534 178c12-9 19-11 27-11m-31 16c7 3 12 10 14 19" fill="none" stroke="#708bff" stroke-width="2"/>
+    <path d="M1456 119h46v12c-6 16-37 19-46 1z" fill="url(#visor)" stroke="#263c92" stroke-width="1.4"/>
+    <ellipse cx="1430" cy="74" rx="7" ry="19" transform="rotate(10 1430 74)" fill="url(#visor)"/>
+    <path d="M1432 66c7-34 36-51 69-46 36 5 62 28 59 63-4 36-29 54-67 51-41-4-69-29-61-68z" fill="url(#metal)" stroke="#d2d1ed" stroke-width="1.5"/>
+    <path d="M1440 64c7-13 19-14 37-12l27 6c17 5 26 14 24 33l-2 9c-3 13-13 19-27 17l-35-6c-21-4-31-15-28-28z" fill="url(#visor)" stroke="#2940b3" stroke-width="1.3"/>
+    <path d="M1441 77c5-16 16-20 29-20" fill="none" stroke="#b0ccff" stroke-width="3.5" stroke-linecap="round" opacity=".72"/>
+    <g fill="#fff"><ellipse cx="1458" cy="81" rx="4.5" ry="9.3" transform="rotate(12 1458 81)"/><ellipse cx="1499" cy="89" rx="4.5" ry="9.3" transform="rotate(12 1499 89)"/></g>
+    <path d="M1468 95q7 5 15 3" fill="none" stroke="#83bcfd" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="1552" cy="93" rx="12" ry="22" transform="rotate(12 1552 93)" fill="url(#visor)" stroke="#2f4cbd"/>
+    <ellipse cx="1556" cy="94" rx="6" ry="17" transform="rotate(12 1556 94)" fill="#74b6ff" opacity=".73"/>
+    <path d="m1459 154 2 18 8-14 3 16 10-18" fill="none" stroke="#233bd6" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" fill="#464646">
+  <text x="46" y="158" font-size="25" >4 步完成配置，开启全场景智能工作流</text>
+  </g>
+  <g id="step-1" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+  <rect x="26.5" y="204.5" width="370" height="654" rx="17" fill="#fffaf8" stroke="#edcfc8" stroke-width="1.4"/>
+  <rect x="51" y="230" width="39" height="40" rx="7" fill="#f12613"/>
+  <text x="70.5" y="258" font-size="25" font-weight="700" text-anchor="middle" fill="#fff">01</text>
+  <text x="104" y="259" font-size="24" font-weight="700" fill="#111111">登录秒哒</text>
+  <g fill="#282828">
+  <text x="50" y="308" font-size="17" >打开秒哒官网并完成登录鉴权</text>
+  </g>
+  <g id="miaoda-home" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+    <rect x="44" y="364" width="325" height="476" rx="14" fill="url(#landing-field)" stroke="#e3e6ef"/>
+    <g clip-path="url(#landing-clip)">
+    <ellipse cx="315" cy="673" rx="148" ry="155" fill="url(#landing-haze)"/>
+    <g opacity=".8">
+    <path d="M205 602q15-16 42-9l64 16 64 44-29 44-70 13-42-28z" fill="#e79564" opacity=".22"/>
+    <path d="M210 597q11-13 37-5l63 18 57 32-6 31-56 25q-22 10-38-6l-35-39z" fill="url(#glass-side)"/>
+    <path d="M207 597q13-14 37-8l66 17 53 33-33 30-44 14q-16 4-26-8l-32-42z" fill="url(#glass-top)" stroke="#fff1df" stroke-width="1.5"/>
+    <path d="m207 597 40 47 18 23q9 12 24 9l51-17" fill="none" stroke="#fff" stroke-width="4" stroke-opacity=".7"/>
+    <path d="M316 631l21-65q5-15 17-16l21 9-2 8-18-7q-6 0-9 9l-18 59z" fill="url(#glass-tile)"/>
+    <rect x="275" y="544" width="41" height="55" rx="8" fill="url(#glass-tile)" stroke="#ffd6a0" transform="rotate(23 295 571)"/>
+    <path d="M274 586l31 13-8 20-29-15z" fill="url(#glass-top)" opacity=".74"/>
+    <rect x="317" y="586" width="48" height="63" rx="10" fill="url(#glass-side)" stroke="#f4a99b" transform="rotate(25 341 617)"/>
+    <path d="M347 613l-12 30 26 10 11-30z" fill="#ffcf9a" opacity=".64"/>
+    <g fill="url(#glass-top)" opacity=".78">
+    <rect x="335" y="652" width="39" height="37" rx="9" transform="rotate(21 354 670)"/>
+    <rect x="312" y="682" width="58" height="34" rx="9" transform="rotate(31 340 699)"/>
+    <rect x="319" y="715" width="50" height="41" rx="9" transform="rotate(31 344 735)"/>
+    <rect x="314" y="754" width="43" height="47" rx="9" opacity=".47" transform="rotate(31 335 777)"/>
+    </g></g></g>
+    <path d="M59 364h296a14 14 0 0 1 14 14v448a14 14 0 0 1-14 14H59a15 15 0 0 1-15-15V379a15 15 0 0 1 15-15z" fill="none" stroke="#e4e6ef"/>
+    <use href="#brand-glyph" xlink:href="#brand-glyph" transform="translate(65 387) scale(1.13)"/>
+    <text x="99" y="407" font-size="20" font-weight="700" fill="#101422">秒哒</text>
+    <path d="M330 391h16m-16 6h16m-16 6h16" fill="none" stroke="#5c678c" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="65" y="495" font-size="27" font-weight="700" fill="#101422">用秒哒，</text>
+    <text x="65" y="534" font-size="26" font-weight="700" fill="#101422">快速构建应用</text>
+    <text x="65" y="574" font-size="14" font-weight="400" fill="#101422">AI 驱动的应用开发平台，</text>
+    <text x="65" y="599" font-size="14" font-weight="400" fill="#101422">快速从想法到上线</text>
+    <rect x="65" y="634" width="105" height="44" rx="9" fill="#d72012" stroke="none"/>
+    <text x="88" y="662" font-size="15" font-weight="700" fill="#fff">开始使用</text>
+  </g>
+  </g>
+  <g id="step-2" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+  <rect x="418.5" y="204.5" width="380" height="654" rx="17" fill="#fffdf5" stroke="#ebdca9" stroke-width="1.4"/>
+  <rect x="443" y="230" width="39" height="40" rx="7" fill="#f6b600"/>
+  <text x="462.5" y="258" font-size="25" font-weight="700" text-anchor="middle" fill="#111111">02</text>
+  <text x="497" y="259" font-size="24" font-weight="700" fill="#111111">进入秒哒 Skill</text>
+  <g fill="#282828">
+  <text x="444" y="308" font-size="17" >1.</text>
+  <text x="471" y="308" font-size="17" >点击左下角头像，打开个人菜单</text>
+  <text x="444" y="339" font-size="17" >2.</text>
+  <text x="471" y="339" font-size="17" >在菜单中点击「秒哒 Skill」</text>
+  </g>
+  <g id="miaoda-skill-menu" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+    <rect x="436" y="405" width="342" height="435" rx="14" fill="#f8f6ed" stroke="#e8eaf0"/>
+    <rect x="609" y="411" width="54" height="32" rx="9" fill="#fff" stroke="none"/>
+    <text x="623" y="432" font-size="13" font-weight="700" fill="#101422">全部</text>
+    <text x="679" y="432" font-size="13" font-weight="700" fill="#101422">模板</text>
+    <text x="738" y="432" font-size="13" font-weight="700" fill="#101422">推荐</text>
+    <rect x="612" y="479" width="163" height="224" rx="9" fill="url(#night)" stroke="none"/>
+    <g clip-path="url(#contest-clip)">
+    <path d="M611 567q40-22 68 4t96-9v79H611z" fill="#0e1a48"/><path d="M640 557q102-52 142-30" fill="none" stroke="#3a5bd0" stroke-width="2"/>
+    <path d="M612 592l25-25 13 3 10-21 12 3 7 21 13-35 16 11 11 12 8-21 16 4 9 33 24-6v44H612z" fill="url(#night-tower)"/>
+    <path d="m617 590 26-15 17 1m21-4 16-17 21 11m10-8 13-9 15 32" fill="none" stroke="#4b73dc" stroke-width=".9"/>
+    <path d="M612 615q33-5 65 2t101-13v100H612z" fill="#02050e" opacity=".74"/>
+    <circle cx="628" cy="491" r="0.9" fill="#d7e6ff"/>
+    <circle cx="636" cy="492" r="0.7" fill="#eeeaff"/>
+    <circle cx="646" cy="491" r="0.9" fill="#bccbff"/>
+    <circle cx="668" cy="495" r="1.4" fill="#eeefff"/>
+    <circle cx="679" cy="496" r="1.1" fill="#aaa7e8"/>
+    <circle cx="746" cy="498" r="1.5" fill="#ffe8ba"/>
+    <circle cx="625" cy="532" r="1.1" fill="#d8d4ff"/>
+    <circle cx="727" cy="532" r="1.0" fill="#c5b7ff"/>
+    <circle cx="709" cy="555" r="0.9" fill="#cddaff"/>
+    <circle cx="759" cy="568" r="1.2" fill="#a48cff"/>
+    <circle cx="646" cy="573" r="1.1" fill="#835ffc"/>
+    <circle cx="687" cy="565" r="0.9" fill="#c586ff"/>
+    </g>
+    <text x="626" y="600" font-size="17" font-weight="700" fill="#fff">应用美学黑客松</text>
+    <text x="626" y="627" font-size="18" font-weight="700" fill="#fff">大赛官网</text>
+    <text x="626" y="654" font-size="12" font-weight="400" fill="#e9edfc">应用美学圈公益性</text>
+    <use href="#brand-glyph" xlink:href="#brand-glyph" transform="translate(626 673) scale(0.63)"/>
+    <text x="645" y="686" font-size="11" font-weight="700" fill="#fff">秒哒官方</text>
+    <g color="#fff"><use href="#eye-glyph" xlink:href="#eye-glyph" transform="translate(720 677) scale(0.81)"/></g>
+    <text x="735" y="686" font-size="11" font-weight="700" fill="#fff">42.5K</text>
+    <rect x="439" y="385" width="156" height="387" rx="12" fill="#e9eaf0" stroke="none"/>
+    <rect x="436" y="379" width="155" height="387" rx="12" fill="#fff" stroke="#e6e8ef"/>
+    <use href="#brand-glyph" xlink:href="#brand-glyph" transform="translate(455 396) scale(0.9)"/>
+    <rect x="440" y="594" width="148" height="34" rx="7" fill="#fff2bd" stroke="#dbac20"/>
+    <g transform="translate(454 433)" fill="none" stroke="#25304a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="5"/><path d="M5 11v2l2-1 2 1v-2"/><circle cx="7" cy="6" r="1.4"/></g>
+    <text x="478" y="444" font-size="13" font-weight="600" fill="#151822">个人主页</text>
+    <g transform="translate(454 467)" fill="none" stroke="#25304a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="10" height="9" rx="3"/><path d="M7 1v4m-2 2h.01M9 7h.01"/></g>
+    <text x="478" y="478" font-size="13" font-weight="600" fill="#151822">主题设置</text>
+    <g transform="translate(454 502)" fill="none" stroke="#25304a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4C5 2 2 2 1 3v9c2-1 4-1 6 0 2-1 4-1 6 0V3c-1-1-4-1-6 1zm0 0v8"/></g>
+    <text x="478" y="513" font-size="13" font-weight="600" fill="#151822">帮助文档</text>
+    <g transform="translate(454 536)" fill="none" stroke="#25304a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m1 5 6-3 6 3-6 3zm3 2v4l3 2 3-2V7m3-2v5"/></g>
+    <text x="478" y="547" font-size="13" font-weight="600" fill="#151822">教学视频</text>
+    <g transform="translate(454 571)" fill="none" stroke="#25304a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m1 5 6-3 6 3-6 3zm0 4 6 4 6-4"/></g>
+    <text x="478" y="582" font-size="13" font-weight="600" fill="#151822">秒哒实训营</text>
+    <g transform="translate(454 605)" fill="none" stroke="#25304a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="6"/><circle cx="5" cy="6" r=".4"/><circle cx="9" cy="6" r=".4"/><path d="m5 9 2 1 2-1"/></g>
+    <text x="478" y="616" font-size="13" font-weight="600" fill="#151822">秒哒 Skill</text>
+    <g transform="translate(454 639)" fill="none" stroke="#25304a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="4" r="2.5"/><path d="M7 8a4 4 0 0 0-4 4m4-4a4 4 0 0 1 4 4M1 10v2m12-2v2"/></g>
+    <text x="478" y="650" font-size="13" font-weight="600" fill="#151822">绑定邀请码</text>
+    <g transform="translate(454 674)" fill="none" stroke="#25304a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="4"/><path d="m9 9 4 3m-8-6h2m-1-1v2"/></g>
+    <text x="478" y="685" font-size="13" font-weight="600" fill="#151822">联系我们</text>
+    <g transform="translate(454 708)" fill="none" stroke="#e74353" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h5v10H5V3zm-2 2H1v6h2m4-4h6m-2-2 2 2-2 2"/></g>
+    <text x="478" y="719" font-size="13" font-weight="600" fill="#d8374f">退出登录</text>
+    <path d="m573 436 4 4-4 4" fill="none" stroke="#a7adc5"/>
+    <g fill="#8961bd"><circle cx="529" cy="745" r="8"/></g><circle cx="550" cy="745" r="8" fill="#64b74d"/><circle cx="570" cy="745" r="8" fill="#51a846"/>
+    <path d="m526 743 5 4m-4-5 4 1m16 0 6 4m-5 0 4-4m15 4 3-5 3 5" fill="none" stroke="#fff" stroke-width="1.1"/>
+    <rect x="440" y="775" width="48" height="54" rx="9" fill="#fff9de" stroke="#e5bf4a"/>
+    <use href="#brand-glyph" xlink:href="#brand-glyph" transform="translate(451 791) scale(1.09)"/>
+    <path d="M531 758c-3 23-15 43-39 45m6-5-7 6 9 2" fill="none" stroke="#ac7900" stroke-width="1.4" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+  <g id="step-3" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+  <rect x="816.5" y="204.5" width="379" height="654" rx="17" fill="#f9faff" stroke="#ced6f5" stroke-width="1.4"/>
+  <rect x="841" y="230" width="39" height="40" rx="7" fill="#233bd6"/>
+  <text x="860.5" y="258" font-size="25" font-weight="700" text-anchor="middle" fill="#fff">03</text>
+  <text x="895" y="259" font-size="24" font-weight="700" fill="#111111">获取 API_KEY</text>
+  <g fill="#282828">
+  <text x="840" y="308" font-size="17" >1.</text>
+  <text x="866" y="308" font-size="17" >进入「秒哒 Skill」页面</text>
+  <text x="840" y="339" font-size="17" >2.</text>
+  <text x="866" y="339" font-size="17" >在「连接 OpenClaw」模态框中</text>
+  <text x="867" y="369" font-size="17" >复制 API_KEY</text>
+  <text x="840" y="399" font-size="17" >3.</text>
+  <text x="867" y="399" font-size="17" >妥善保存（每个用户仅支持一个有效密钥）</text>
+  </g>
+  <g id="openclaw-api-key" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+    <rect x="833" y="424" width="342" height="416" rx="14" fill="#fdfefe" stroke="#e3e6ee"/>
+    <text x="850" y="452" font-size="14" font-weight="700" fill="#101422">连接OpenClaw</text>
+    <path d="m1149 442 8 8m0-8-8 8" stroke="#2d3653" stroke-width="1.4" stroke-linecap="round"/>
+    <use href="#brand-glyph" xlink:href="#brand-glyph" transform="translate(858 479) scale(1.28)"/>
+    <text x="905" y="486" font-size="16" font-weight="700" fill="#101422">Miaoda App Builder</text>
+    <text x="905" y="511" font-size="13" font-weight="400" fill="#505973">秒哒官方 Skill</text>
+    <text x="850" y="555" font-size="14" font-weight="400" fill="#101422">百度秒哒平台 Skill，支持 OpenClaw 调用，通过</text>
+    <text x="850" y="578" font-size="14" font-weight="400" fill="#101422">自然语言对话，完成应用的创建、查看、修改、</text>
+    <text x="850" y="601" font-size="14" font-weight="400" fill="#101422">发布上线等操作，实现智能化、批量化的应用自</text>
+    <text x="850" y="624" font-size="14" font-weight="400" fill="#101422">动开发。</text>
+    <rect x="836" y="650" width="336" height="114" rx="11" fill="#fff" stroke="#e6e8f1"/>
+    <text x="850" y="679" font-size="14" font-weight="700" fill="#101422">API_KEY</text>
+    <circle cx="1009" cy="673" r="6" fill="#3853d9"/><path d="M1009 673v3m0-6v1" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+    <text x="1019" y="678" font-size="11" font-weight="400" fill="#68728d">每个用户仅支持一个有效密钥</text>
+    <rect x="849" y="690" width="205" height="34" rx="7" fill="#f0f2f7" stroke="none"/>
+    <text x="860" y="713" font-size="13.4" font-weight="500" fill="#101422">sk_4dh4****************39cu</text>
+    <rect x="1061" y="690" width="29" height="34" rx="7" fill="#f2f4f8" stroke="none"/>
+    <rect x="1095" y="690" width="29" height="34" rx="7" fill="#f2f4f8" stroke="none"/>
+    <rect x="1129" y="690" width="29" height="34" rx="7" fill="#f2f4f8" stroke="none"/>
+    <use href="#eye-glyph" xlink:href="#eye-glyph" transform="translate(1068 702) scale(1)"/>
+    <use href="#copy-glyph" xlink:href="#copy-glyph" transform="translate(1103 700) scale(1)"/>
+    <use href="#refresh-glyph" xlink:href="#refresh-glyph" transform="translate(1137 700) scale(1)"/>
+    <text x="850" y="748" font-size="12" font-weight="400" fill="#6d7690">创建于 2026-07-27</text>
+    <rect x="840" y="778" width="328" height="51" rx="9" fill="#ebefff" stroke="none"/>
+    <text x="856" y="811" font-size="16" font-weight="600" fill="#1934c6">查看教程文档</text>
+    <path d="M961 799h-6v11h11v-6m-6 3 8-8m-5 0h5v5m176-5 5 5-5 5" fill="none" stroke="#1934c6" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  </g>
+  <g id="step-4" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+  <rect x="1215.5" y="204.5" width="427" height="654" rx="17" fill="#fff" stroke="#d8d8d8" stroke-width="1.4"/>
+  <rect x="1239" y="230" width="39" height="40" rx="7" fill="#111111"/>
+  <text x="1258.5" y="258" font-size="25" font-weight="700" text-anchor="middle" fill="#fff">04</text>
+  <text x="1292" y="259" font-size="24" font-weight="700" fill="#111111">在 WorkBuddy 中配置秒哒</text>
+  <g fill="#282828">
+  <text x="1241" y="308" font-size="17" >1.</text>
+  <text x="1269" y="308" font-size="17" >打开 WorkBuddy 对话</text>
+  <text x="1241" y="339" font-size="17" >2.</text>
+  <text x="1269" y="339" font-size="17" >发送配置指令，提供 API_KEY</text>
+  <text x="1241" y="370" font-size="17" >3.</text>
+  <text x="1269" y="370" font-size="17" >等待秒哒确认配置成功</text>
+  </g>
+  <g id="workboddy-conversation" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif">
+    <rect x="1231" y="420" width="393" height="420" rx="14" fill="#fff" stroke="#e3e6ef"/>
+    <text x="1249" y="453" font-size="16" font-weight="700" fill="#101422">WorkBuddy 对话</text>
+    <rect x="1265" y="478" width="298" height="80" rx="9" fill="url(#chat-blue)" stroke="none"/>
+    <text x="1279" y="511" font-size="14" font-weight="400" fill="#101422">请将以下 API_KEY 配置给秒哒</text>
+    <text x="1279" y="538" font-size="14" font-weight="400" fill="#101422">API_KEY: sk_4dh4****************39cu</text>
+    <circle cx="1593" cy="494" r="17.5" fill="#29344d"/><ellipse cx="1593" cy="491" rx="6" ry="7" fill="#f3f6ff"/><path d="M1579 507q3-9 14-9t14 9a17 17 0 0 1-28 0z" fill="#dbe3f5"/>
+    <ellipse cx="1258" cy="624" rx="18.5" ry="21" fill="#8bd1ff"/>
+    <path d="M1249 644l2-13h14l3 13m-20-14c-4 1-6-3-5-6m28 6c4 1 6-3 5-6" fill="#fff" stroke="#3154b4" stroke-width="1.2"/>
+    <ellipse cx="1258" cy="622" rx="13" ry="11.5" fill="#fff" stroke="#6e95d4" stroke-width="1.2"/>
+    <rect x="1248" y="617" width="20" height="11" rx="5.5" fill="url(#visor)"/><path d="M1253 621v3m9-3v3" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="1286" y="616" font-size="14" font-weight="400" fill="#263052">WorkBuddy</text>
+    <rect x="1286" y="627" width="309" height="115" rx="10" fill="#f2f2f2" stroke="none"/>
+    <rect x="1304" y="646" width="18" height="20" rx="3" fill="#16a437" stroke="none"/>
+    <path d="m1308 655 4 5 6-8" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1329" y="662" font-size="15" font-weight="600" fill="#101422">秒哒配置成功！</text>
+    <text x="1304" y="694" font-size="14.5" font-weight="400" fill="#101422">我已成功对接入秒哒平台，可以为你创建、</text>
+    <text x="1304" y="719" font-size="14.5" font-weight="400" fill="#101422">查看、修改应用了。</text>
+    <rect x="1248" y="776" width="303" height="47" rx="9" fill="#fff" stroke="#e4e8f0"/>
+    <text x="1264" y="806" font-size="14" font-weight="400" fill="#707b98">输入消息...</text>
+    <rect x="1564" y="777" width="42" height="45" rx="10" fill="#111111" stroke="none"/>
+    <path d="m1578 791 14 8-14 8m1-9 7 1" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+  <polygon points="400.5,509 403.5,507 414.5,518.5 403.5,530 400.5,528 408.5,518.5" fill="#f12613"/>
+  <polygon points="800.5,509 803.5,507 814.5,518.5 803.5,530 800.5,528 808.5,518.5" fill="#805900"/>
+  <polygon points="1198.5,509 1201.5,507 1212.5,518.5 1201.5,530 1198.5,528 1206.5,518.5" fill="#233bd6"/>
+</svg>

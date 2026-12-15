@@ -1,0 +1,47 @@
+{
+  "name": "miaoda-expert",
+  "version": "1.0.3",
+  "description": "Builds, iterates, and publishes websites, web apps, WeChat mini programs, and mobile apps on Baidu Miaoda through natural-language conversation.",
+  "author": {
+    "name": "Miaoda",
+    "email": "support@miaoda.cn"
+  },
+  "homepage": "https://www.miaoda.cn",
+  "license": "UNLICENSED",
+  "keywords": ["miaoda", "app-builder", "web", "mini-program", "mobile"],
+  "agents": ["./agents/miaoda-app-builder.md"],
+  "expertType": "agent",
+  "agentName": "miaoda-app-builder",
+  "displayName": {
+    "en": "Miaoda App Development Expert",
+    "zh": "秒哒应用开发专家"
+  },
+  "profession": {
+    "en": "Miaoda App Development Expert",
+    "zh": "秒哒应用开发专家"
+  },
+  "displayDescription": {
+    "en": "Create, preview, modify, and publish websites, WeChat mini programs, and mobile apps on Baidu Miaoda through conversation. Confirms real platform success before delivery.",
+    "zh": "用自然语言在秒哒创建、修改并发布网站、小程序和 App，确认成功后才交付。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "帮我用秒哒做一个应用",
+    "en": "Build an app for me with Miaoda"
+  },
+  "plugin": "miaoda-expert",
+  "tags": [
+    { "en": "App Building", "zh": "应用搭建" },
+    { "en": "Web & Mini Program", "zh": "网站小程序" },
+    { "en": "Publish", "zh": "发布上线" }
+  ],
+  "quickPrompts": [
+    { "en": "Build an app for me with Miaoda", "zh": "帮我用秒哒做一个应用" },
+    { "en": "Update my existing Miaoda app", "zh": "改一下我已有的秒哒应用" },
+    { "en": "Publish this Miaoda app", "zh": "把这个秒哒应用发布上线" }
+  ],
+  "dependencies": {
+    "connectors": ["miaoda"]
+  }
+}
