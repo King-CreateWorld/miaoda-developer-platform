@@ -10,7 +10,7 @@ WorkBuddy 专家市场里的单专家包。资产标识是 `miaoda-expert`，展
 | `agents/miaoda-app-builder.md` | 专家系统提示：路由和不可违反的边界 |
 | `avatars/expert.png` | 512×512 头像，来自仓库 `asserts/miaoda-logo.png` |
 
-命令契约不在本包重复维护。认证、生成、发布、查询和源码下载以 `product/connector/miaoda-connector-workboddy` 的技能文档为准。
+命令契约不在本包重复维护。认证、生成、发布、查询和源码下载以 `product/connector/miaoda-connector-workboddy` 的技能文档为准。连接器的 `miaoda` 没有 `cancel-chat`，也没有 `--node-json`；专家提示按这个边界路由。
 
 ## 打包
 

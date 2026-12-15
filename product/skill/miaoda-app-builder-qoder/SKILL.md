@@ -246,8 +246,8 @@ python3 scripts/miaoda_api.py chat --text "创建一个 iOS 和 Android 双端�
 * If the user only says "手机上能用" or "移动端", that usually means a
   mobile-friendly **web** page. Confirm which one they want before committing:
   a native app and a responsive web app are different deliverables.
-* The lifecycle is unchanged: `chat` → PRD refinement → `generate-app --watch` →
-  `publish --wait`.
+* The lifecycle is unchanged: `chat` → PRD refinement → `generate-app --watch`.
+  Run `publish --wait` only after the user explicitly agrees to deploy.
 * Distribution differs from web. For a native app, check `app-detail` and the
   post-publish trajectory output for the download / distribution entry the
   platform returns; do not assume or construct a web URL.
@@ -309,6 +309,8 @@ Publishing is allowed **after the application has been generated at least once**
 
 Rules:
 
+* Run `publish` only after the user explicitly agrees to deploy. A finished
+  generation is not that agreement. The Chinese steps above are the consent gate.
 * Publishing does **not require another generation step**
 * Publishing may happen anytime after the first generation
 * Publishing must be followed by **status polling** (or use `--wait` flag)
@@ -373,8 +375,10 @@ python3 scripts/miaoda_api.py publish --app-id $APP_ID --wait
 ## Create New Application
 
 ```
-chat → PRD refinement → generate-app --watch → publish --wait
+chat → PRD refinement → generate-app --watch
 ```
+
+Publish later with `publish --wait`, only after the user explicitly agrees.
 
 ---
 
@@ -986,8 +990,10 @@ python3 scripts/miaoda_api.py publish-status --release-id app_release_record-xyz
 **Usage Pattern:**
 
 ```bash
-# Get release ID from publish
-RELEASE_ID=$(python3 scripts/miaoda_api.py publish --app-id app-abc123xyz | jq -r '.releaseId')
+# Publish only after an explicit request. The API body is indented JSON
+# (`data.releaseId`); an mcp-app marker may follow it, so read the first object.
+python3 scripts/miaoda_api.py publish --app-id app-abc123xyz > publish.out
+RELEASE_ID=$(python3 -c 'import json; print(json.JSONDecoder().raw_decode(open("publish.out", encoding="utf-8").read().lstrip())[0].get("data", {}).get("releaseId", ""))')
 
 # Poll status (bounded: at most 60 checks x 5s = 5 minutes)
 for i in $(seq 1 60); do
@@ -1125,25 +1131,25 @@ Agents must use these commands for generated artifact downloads:
 
 # Complete Workflow Examples
 
-## Example 1: Create and Deploy a New App
+## Example 1: Create a New App
 
 ```bash
 # Run from the skill root directory (the folder that contains SKILL.md)
+# chat blocks until this turn ends. Keep the whole stdout: the first line is
+# the id header, the last line is needGenerateApp. Do not pipe it through head.
 
-# Step 1: Create app via chat (returns appId + conversationId on first line)
-FIRST=$(python3 scripts/miaoda_api.py chat --text "创建一个简单的计数器应用" | head -1)
-APP_ID=$(echo $FIRST | jq -r '.appId')
-CONTEXT_ID=$(echo $FIRST | jq -r '.conversationId')
+python3 scripts/miaoda_api.py chat --text "创建一个简单的计数器应用" > chat-1.jsonl
+APP_ID=$(python3 -c 'import json; print(json.loads(open("chat-1.jsonl", encoding="utf-8").readline()).get("appId",""))')
+CONTEXT_ID=$(python3 -c 'import json; print(json.loads(open("chat-1.jsonl", encoding="utf-8").readline()).get("conversationId",""))')
 
-# Step 2: Generate and wait for completion (recommended: --watch auto-polls until done)
+# Generate and wait for completion (--watch polls until done)
 python3 scripts/miaoda_api.py generate-app \
-  --app-id $APP_ID \
-  --context-id $CONTEXT_ID \
+  --app-id "$APP_ID" \
+  --context-id "$CONTEXT_ID" \
   --watch
 
-# Step 3: Publish (with auto-wait)
-python3 scripts/miaoda_api.py publish --app-id $APP_ID --wait
-
+# Publish only after the user explicitly agrees:
+# python3 scripts/miaoda_api.py publish --app-id "$APP_ID" --wait
 ```
 
 ---
@@ -1174,22 +1180,22 @@ fi
 # Step 2 (optional): Review conversation history to understand previous work
 python3 scripts/miaoda_api.py conversation-history --app-id $APP_ID
 
-# Step 3a: First modification — capture the UPDATED conversationId from the response header
-CHAT_RESULT=$(python3 scripts/miaoda_api.py chat \
+# Step 3a: First modification. Let chat exit, then read the header line.
+python3 scripts/miaoda_api.py chat \
   --text "把背景颜色改成深色模式" \
-  --app-id $APP_ID \
-  --context-id $CONTEXT_ID | head -1)
-CONTEXT_ID=$(echo $CHAT_RESULT | jq -r '.conversationId')   # ← UPDATE for next round
+  --app-id "$APP_ID" \
+  --context-id "$CONTEXT_ID" > chat-2.jsonl
+CONTEXT_ID=$(python3 -c 'import json; print(json.loads(open("chat-2.jsonl", encoding="utf-8").readline()).get("conversationId",""))')
 
-# Step 3b: Second modification — uses the updated CONTEXT_ID
-CHAT_RESULT=$(python3 scripts/miaoda_api.py chat \
+# Step 3b: Second modification — starts only after 3a has exited
+python3 scripts/miaoda_api.py chat \
   --text "添加暗黑模式切换按钮" \
-  --app-id $APP_ID \
-  --context-id $CONTEXT_ID | head -1)
-CONTEXT_ID=$(echo $CHAT_RESULT | jq -r '.conversationId')   # ← UPDATE again
+  --app-id "$APP_ID" \
+  --context-id "$CONTEXT_ID" > chat-3.jsonl
+CONTEXT_ID=$(python3 -c 'import json; print(json.loads(open("chat-3.jsonl", encoding="utf-8").readline()).get("conversationId",""))')
 
-# Step 4: Re-publish
-python3 scripts/miaoda_api.py publish --app-id $APP_ID --wait
+# Step 4: Re-publish only after the user explicitly agrees.
+# python3 scripts/miaoda_api.py publish --app-id "$APP_ID" --wait
 ```
 
 ---

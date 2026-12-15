@@ -14,6 +14,19 @@ author: miaoda
 
 本文件负责选入口、登录态和通用规则；具体参数、输出字段和状态流转按对应 reference 查阅，不重复加载不相关文档。以下相对路径均相对于技能目录。
 
+本技能调用的可执行文件是 `miaoda`，来自 npm 包 `miaoda-cli`。WorkBuddy 按连接器根目录的 `cli.json`（本文件的上一级）安装和登录：
+
+```bash
+npm i -g miaoda-cli
+miaoda --version    # 不低于 1.0.4；需要 Node.js >= 18
+miaoda login
+miaoda status
+```
+
+国内源可以用 `cli.json` 里的 `https://registry.npmmirror.com`。包名是 `miaoda-cli`。不要安装 `@lark-apaas/miaoda-cli`，那是另一个产品。
+
+仓库里另外两套 `scripts/miaoda_api.py` 是 WorkBuddy Skill 和 Qoder 插件自带的脚本，鉴权和子命令与这里的 `miaoda` 不同。本文件只描述 `miaoda`。对照表在仓库根 README。
+
 ## 认证
 
 尚未确认登录态时先执行 `miaoda status`，已登录直接调用业务命令，不重复登录，也不用 `logout` 修复普通业务错误。
@@ -78,6 +91,8 @@ miaoda
 - **地址只取返回值**：对外分享只用 `app-detail` 返回的非空 `data.publishUrl`，预览只用 `data.previewUrl`，禁止按 `appId` 拼接地址。规则见 [miaoda-apps](references/miaoda-apps.md)。
 - **写操作先确认**：`projects pull` 会扣减秒点，`projects rollback` 与 `projects delete` 不可撤销，`publish` 会公开上线。执行前展示目标与影响，取得用户明确确认后再执行。
 - **单引号传参**：传递多行或含空格的文本参数时使用单引号，减少转义并避免命令注入。
+- **推理档位**：已发布的 `miaoda`（`1.0.4` 与 `1.0.5`）把 `chat` / `generate-app` 的 `--query-mode` 默认留在 `deep_mode`，且不校验取值。本仓库的 Python CLI 只接受 `standard`、`pro`、`ultra`，并注明平台已不再接受 `deep_mode`。调用时显式传入 `--query-mode standard`（或 `pro` / `ultra`），不要依赖 CLI 默认值。见 [miaoda-generate](references/miaoda-generate.md)。
+- **没有取消命令**：本 CLI 不提供 `cancel-chat`。不要改调仓库里的 Python 脚本来取消。本地打断进程不会停止平台上的任务。
 
 ## 错误处理
 

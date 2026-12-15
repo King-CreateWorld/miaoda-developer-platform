@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
 """
-Miaoda Platform API CLI Client
+Miaoda WorkBuddy skill CLI (scripts/miaoda_api.py).
+
+This is the API-key client shipped with the WorkBuddy skill. It is a different
+program from the npm `miaoda` command (package `miaoda-cli`), which the
+WorkBuddy connector uses for device login.
 
 Usage:
-    python miaoda_api.py --api-key <token> [--base-url <url>] <command> [options]
+    python3 miaoda_api.py [--api-key <token>] [--base-url <url>] <command> [options]
+    python3 miaoda_api.py login --stdin
+
+Credential order: --api-key, then MIAODA_API_KEY, then the file saved by login.
+The script does not read .env files.
 
 Environment variables:
     MIAODA_API_KEY    - Bearer token (alternative to --api-key)
@@ -1792,7 +1800,11 @@ def logout_command() -> int:
 def build_parser() -> argparse.ArgumentParser:
     """Construct and return the top-level argument parser with all subcommands."""
     parser = argparse.ArgumentParser(
-        description="Miaoda Platform API CLI",
+        description=(
+            "Miaoda WorkBuddy skill CLI (scripts/miaoda_api.py), API-key client. "
+            "The connector's device-login binary is npm package miaoda-cli. "
+            "Credential order: --api-key, then MIAODA_API_KEY, then login."
+        ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(

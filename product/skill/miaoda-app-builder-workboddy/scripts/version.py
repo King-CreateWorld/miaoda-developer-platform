@@ -24,7 +24,7 @@ CLIENT = "workbuddy"
 
 # How this package is consumed. One of "skill", "connector", or "expert".
 # It sits between the channel and the version in the User-Agent product
-# token, so the whole token stays one field: workbuddy-skill-1.3.19.
+# token, so the whole token stays one field, for example workbuddy-skill-<version>.
 PACKAGE_TYPES = ("skill", "connector", "expert")
 TYPE = "skill"
 if TYPE not in PACKAGE_TYPES:

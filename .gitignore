@@ -1,34 +1,58 @@
-# If you prefer the allow list template instead of the deny list, see community template:
-# https://github.com/github/gitignore/blob/main/community/Golang/Go.AllowList.gitignore
-#
-# Binaries for programs and plugins
-*.exe
-*.exe~
-*.dll
-*.so
-*.dylib
+# 秒哒开放能力仓库
+# 忽略系统垃圾、缓存和本地运行产物。不要忽略源码、技能正文或包元数据
+# （如 SKILL.md、_meta.json、plugin.json、cli.json、requirements.txt）。
 
-# Test binary, built with `go test -c`
-*.test
+# --- 操作系统 ---
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
 
-# Code coverage profiles and other test artifacts
-*.out
-coverage.html
-coverage.txt
-coverage.xml
-*.coverprofile
-profile.cov
+# --- 编辑器（个人配置，不提交） ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
 
-# Dependency directories (remove the comment below to include it)
-# vendor/
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
 
-# Go workspace file
-go.work
-go.work.sum
+# --- Node（本地试装 miaoda-cli 时产生） ---
+node_modules/
 
-# env file
+# --- 密钥与本地环境 ---
 .env
+.env.*
+!.env.example
+credentials.json
 
-# Editor/IDE
-# .idea/
-# .vscode/
+# --- 运行产物 ---
+# Qoder CLI 的 download-source / download-task-file 只写入这个目录
+miaoda-downloads/
+
+# 打包脚本和专家说明里的发布 zip 不入库。
+# 如果某次确实要把 zip 放进仓库，需要强制添加：
+#   git add -f path/to/release.zip
+*.zip
+
+# --- 日志 ---
+*.log

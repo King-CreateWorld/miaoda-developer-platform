@@ -15,7 +15,16 @@ miaoda trajectory --app-id <id> --last-event-id <n>    # 从已知事件续查
 miaoda fetch-trajectory --app-id <id> --last-event-id <n>
 ```
 
-`chat` 与 `generate-app` 还有 `--query-mode`（默认 `deep_mode`）、`--poll-interval`（默认 2 秒）和 `--fetch-timeout`（默认 10 秒）。没有明确原因时使用默认值。
+`chat` 与 `generate-app` 还有 `--query-mode`、`--poll-interval`（默认 2 秒）和 `--fetch-timeout`（默认 10 秒）。
+
+已发布的 `miaoda-cli`（核对过 `1.0.4` 与 `1.0.5`）把 `--query-mode` 的默认值留在 `deep_mode`，并且不限制取值。本仓库的 Python CLI 只接受 `standard`、`pro`、`ultra`，默认 `standard`；其代码注释写明平台已不再接受 `deep_mode`。通过本连接器调用时显式传入下面之一，不要依赖 CLI 默认值：
+
+```bash
+miaoda chat --text '...' --query-mode standard
+miaoda generate-app --app-id <id> --context-id <id> --watch --query-mode standard
+```
+
+复杂任务用 `pro` 或 `ultra`。轮询间隔没有明确原因时保持默认。
 
 ## 流程
 

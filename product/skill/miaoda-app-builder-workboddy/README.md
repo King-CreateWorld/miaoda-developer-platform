@@ -2,6 +2,8 @@
 
 这是 WorkBuddy 渠道的秒哒应用开发 skill 包。它通过随包提供的 `scripts/miaoda_api.py` 调用秒哒平台，支持应用创建、需求澄清、应用修改、内容产物生成、应用发布和产物下载。
 
+本目录的命令入口是 `scripts/miaoda_api.py`（下文的 `$MIAODA_API`）。鉴权是 API key：`login --stdin`、环境变量 `MIAODA_API_KEY` 或 `--api-key`。npm 包 `miaoda-cli` 的 `miaoda` 命令属于 WorkBuddy 连接器，走设备授权，子命令也不相同（连接器有 `projects` / `preview` / `build`，没有本脚本的 `cancel-chat` 和 `download-source`）。目录名中的 `workboddy` 保持现有拼写。三套入口的对照见仓库根 README。
+
 ## 3 分钟上手
 
 所有平台操作都通过 skill 内的 CLI 完成。调用方应从 `SKILL.md` 或本文件所在目录解析脚本路径，不依赖当前工作目录。
@@ -114,11 +116,7 @@ do
 done
 ```
 
-仓库中的离线评测套件针对原始 `miaoda-app-builder`（使用 requests），不验证 WorkBuddy 副本的标准库 HTTP 或交付规则，不能替代上面的 WorkBuddy 检查。以下命令从仓库根目录执行。
-
-```bash
-python3 miaoda-app-builder-eval/tests/run_all.py
-```
+本仓库不包含 `miaoda-app-builder-eval`。上面三条测试和 `--help` 循环就是这个 WorkBuddy 副本的离线检查，不要到仓库根目录去运行一个不存在的评测脚本。
 
 ## 包身份和打包
 

@@ -20,6 +20,8 @@ miaoda projects delete --app-id <id>          # 移入回收站
 miaoda projects restore --app-id <id>
 ```
 
+`list-apps` 与 `projects list` 的 `--page` 默认 `1`、`--size` 默认 `20`。`projects versions` 的 `--size` 默认 `10`。两套 Python CLI 的 `list-apps --size` 默认是 `12`，不要互相照搬。
+
 `list-apps` 与 `projects versions` 支持 `--format pretty` 输出可读列表，默认 `json`。给代理使用时保持默认 JSON。
 
 ## `list-apps --brief`

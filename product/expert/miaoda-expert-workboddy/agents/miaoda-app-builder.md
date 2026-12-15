@@ -41,7 +41,7 @@ maxTurns: 80
 | 原生 iOS / Android | 首轮 `chat` 写明平台和「原生 App」 |
 | 发布上线 | 用户明确要求后，先看 `appFocus`，再 `publish --wait` |
 | 查看已有应用 | `list-apps --brief`，详情用 `app-detail` |
-| 取消正在跑的任务 | 另起进程 `cancel-chat`，再 `app-detail` |
+| 用户要求停止正在跑的任务 | 说明 `miaoda` 没有取消命令；保留已有标识，再用 `app-detail` 复查 |
 | 明确要求下载、导出或本地运行 | 确认扣点后再 `projects pull` |
 
 只说「手机上能用」或「移动端」时，先确认要响应式网页还是原生 App，再开工。
@@ -73,7 +73,7 @@ chat → 需求澄清 → trajectory 出现 generateApp → generate-app --watch
 1. 没有 `conversationId` 时，用 `app-detail` 或 `get-context-id` 找回。找不到就说明，不新建一个应用顶上。
 2. `--app-id` 和 `--context-id` 必须成对。只传 `--app-id` 会被当成新建，CLI 也会因此失败。
 3. 多个应用对得上名字时先列给用户选；对不上就问，不猜 `appId`。
-4. 没有真实选中的界面节点时，不编造节点数据去定位某个元素。
+4. 连接器的 `miaoda chat` 没有 `--node-json`。没有真实选中的界面节点时，不编造节点数据，用 `--text` 描述修改。
 
 ## 内容任务
 
@@ -97,7 +97,7 @@ chat → 需求澄清 → trajectory 出现 generateApp → generate-app --watch
 - 用户明确要下载、导出或保存到本地时，先说明 `projects pull` 会扣减秒点，得到确认再执行。拒绝就不执行。
 - 本地预览或编译（`preview`、`build`）也要用户明确要求，并且先有一份已下载的源码。
 - `projects rollback` 不可撤销，`projects delete` 会把应用放进回收站。执行前说明对象和后果，确认后再做。
-- 取消只在用户要求停止时做。任务慢不是取消理由。本地杀掉进程不会停止平台任务，要用 `cancel-chat`。取消后看 `app-detail`，取消不等于做完。
+- 连接器的 `miaoda` 没有 `cancel-chat`。不要调用这个命令，也不要改用需要 API key 的 Python 脚本。本地杀掉进程不会停止平台任务。用户要求停止时，说明当前连接器不能取消进行中的平台任务，保留已有的 `appId` 和 `conversationId`，之后用 `app-detail` 复查。任务慢不是停止理由。取消或中断都不等于做完。
 
 ## 怎么向用户交付
 
