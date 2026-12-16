@@ -67,10 +67,6 @@
 
 安装 `miaoda` 时使用包名 `miaoda-cli`。不要安装 `@lark-apaas/miaoda-cli`，那是另一个产品的命令行，可执行文件名碰巧也叫 `miaoda`。
 
-`miaoda chat` 和 `miaoda generate-app` 在已发布的 `miaoda-cli`（核对过 `1.0.4` 与 `1.0.5`）里把 `--query-mode` 默认成 `deep_mode`，并且不限制取值。本仓库两套 Python CLI 只接受 `standard`、`pro`、`ultra`，默认 `standard`；脚本注释写明平台已经不再接受 `deep_mode`。走 `miaoda` 时显式加上 `--query-mode standard`（复杂任务用 `pro` 或 `ultra`）。
-
-同一条命令的默认分页也不要互相照搬：`miaoda list-apps --size` 默认 `20`，两套 Python CLI 默认 `12`。
-
 ## 安装与登录
 
 ### WorkBuddy 连接器：`miaoda`
@@ -160,10 +156,10 @@ python3 scripts/miaoda_api.py list-apps --brief
 ```bash
 miaoda status
 miaoda list-apps --brief
-miaoda chat --text '创建一个待办事项管理应用' --query-mode standard
+miaoda chat --text '创建一个待办事项管理应用'
 # 从输出保存 appId、conversationId
 # 轨迹里出现 generateApp 之后：
-miaoda generate-app --app-id <appId> --context-id <conversationId> --watch --query-mode standard
+miaoda generate-app --app-id <appId> --context-id <conversationId> --watch
 # 用户明确要求上线之后：
 miaoda publish --app-id <appId> --wait
 ```

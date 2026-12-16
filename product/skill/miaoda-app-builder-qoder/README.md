@@ -2,7 +2,7 @@
 
 本目录维护 Qoder 渠道的源码。从 `SKILL.md` 阅读技能，`scripts/` 放运行脚本。上传用的插件包由 `build.sh` 生成，不是把本目录直接压缩。
 
-命令入口是 `python3 scripts/miaoda_api.py`。鉴权只用 `MIAODA_API_KEY` 或 `--api-key`，没有 `login` 子命令，也没有 `cancel-chat`。它和 npm 包 `miaoda-cli` 的 `miaoda` 命令是两套程序：后者由 WorkBuddy 连接器使用，登录方式是设备授权。用法以 [SKILL.md](SKILL.md) 为准。三套入口的对照见仓库根 README。
+命令入口是 `python3 scripts/miaoda_api.py`。鉴权只用 `MIAODA_API_KEY` 或 `--api-key`。用法以 [SKILL.md](SKILL.md) 为准。
 
 ## 源码与交付结构
 

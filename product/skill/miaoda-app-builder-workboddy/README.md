@@ -2,7 +2,7 @@
 
 这是 WorkBuddy 渠道的秒哒应用开发 skill 包。它通过随包提供的 `scripts/miaoda_api.py` 调用秒哒平台，支持应用创建、需求澄清、应用修改、内容产物生成、应用发布和产物下载。
 
-本目录的命令入口是 `scripts/miaoda_api.py`（下文的 `$MIAODA_API`）。鉴权是 API key：`login --stdin`、环境变量 `MIAODA_API_KEY` 或 `--api-key`。npm 包 `miaoda-cli` 的 `miaoda` 命令属于 WorkBuddy 连接器，走设备授权，子命令也不相同（连接器有 `projects` / `preview` / `build`，没有本脚本的 `cancel-chat` 和 `download-source`）。目录名中的 `workboddy` 保持现有拼写。三套入口的对照见仓库根 README。
+本目录的命令入口是 `scripts/miaoda_api.py`（下文的 `$MIAODA_API`）。鉴权是 API key：`login --stdin`、环境变量 `MIAODA_API_KEY` 或 `--api-key`。目录名中的 `workboddy` 保持现有拼写。
 
 ## 3 分钟上手
 
