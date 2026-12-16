@@ -1144,12 +1144,12 @@ CONTEXT_ID=$(python3 -c 'import json; print(json.loads(open("chat-1.jsonl", enco
 
 # Generate and wait for completion (--watch polls until done)
 python3 scripts/miaoda_api.py generate-app \
-  --app-id "$APP_ID" \
-  --context-id "$CONTEXT_ID" \
+  --app-id $APP_ID \
+  --context-id $CONTEXT_ID \
   --watch
 
 # Publish only after the user explicitly agrees:
-# python3 scripts/miaoda_api.py publish --app-id "$APP_ID" --wait
+# python3 scripts/miaoda_api.py publish --app-id $APP_ID --wait
 ```
 
 ---
@@ -1183,19 +1183,19 @@ python3 scripts/miaoda_api.py conversation-history --app-id $APP_ID
 # Step 3a: First modification. Let chat exit, then read the header line.
 python3 scripts/miaoda_api.py chat \
   --text "把背景颜色改成深色模式" \
-  --app-id "$APP_ID" \
-  --context-id "$CONTEXT_ID" > chat-2.jsonl
+  --app-id $APP_ID \
+  --context-id $CONTEXT_ID > chat-2.jsonl
 CONTEXT_ID=$(python3 -c 'import json; print(json.loads(open("chat-2.jsonl", encoding="utf-8").readline()).get("conversationId",""))')
 
 # Step 3b: Second modification — starts only after 3a has exited
 python3 scripts/miaoda_api.py chat \
   --text "添加暗黑模式切换按钮" \
-  --app-id "$APP_ID" \
-  --context-id "$CONTEXT_ID" > chat-3.jsonl
+  --app-id $APP_ID \
+  --context-id $CONTEXT_ID > chat-3.jsonl
 CONTEXT_ID=$(python3 -c 'import json; print(json.loads(open("chat-3.jsonl", encoding="utf-8").readline()).get("conversationId",""))')
 
 # Step 4: Re-publish only after the user explicitly agrees.
-# python3 scripts/miaoda_api.py publish --app-id "$APP_ID" --wait
+# python3 scripts/miaoda_api.py publish --app-id $APP_ID --wait
 ```
 
 ---
