@@ -2,7 +2,7 @@
 
 这是 WorkBuddy 渠道的秒哒应用开发 skill 包。它通过随包提供的 `scripts/miaoda_api.py` 调用秒哒平台，支持应用创建、需求澄清、应用修改、内容产物生成、应用发布和产物下载。
 
-本目录的命令入口是 `scripts/miaoda_api.py`（下文的 `$MIAODA_API`）。鉴权是 API key：`login --stdin`、环境变量 `MIAODA_API_KEY` 或 `--api-key`。目录名中的 `workboddy` 保持现有拼写。
+本目录的命令入口是 `scripts/miaoda_api.py`（下文的 `$MIAODA_API`）。鉴权是 API key：`login --stdin`、环境变量 `MIAODA_API_KEY` 或 `--api-key`。
 
 ## 3 分钟上手
 
@@ -89,7 +89,7 @@ CLI 不读取 `.env` 文件。不要把真实 API key 写入 skill 文件、示�
 WorkBuddy 渠道目录和业务 skill 身份分开维护。
 
 ```text
-目录名：miaoda-app-builder-workboddy
+目录名：miaoda-app-builder-workbuddy
 name：miaoda-app-builder
 ownerId：miaoda-app-builder
 slug：miaoda-app-builder
@@ -106,4 +106,4 @@ sh build.sh /tmp/miaoda-app-builder.zip
 
 省略参数时，zip 写到 `product/skill/miaoda-app-builder.zip`。目标已存在时脚本退出，不覆盖。
 
-zip 内的顶层目录名是 `miaoda-app-builder`（与 frontmatter `name` 一致）。磁盘上的目录名 `miaoda-app-builder-workboddy/` 不变。包内不包含 `tests/`、本 README、`build.sh`、`__pycache__/`、`*.pyc` 和 `.DS_Store`。
+zip 内的顶层目录名是 `miaoda-app-builder`（与 frontmatter `name` 一致），不是磁盘上的 `miaoda-app-builder-workbuddy/`。包内不包含 `tests/`、本 README、`build.sh`、`__pycache__/`、`*.pyc` 和 `.DS_Store`。

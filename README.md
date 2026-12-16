@@ -41,9 +41,9 @@
 
 | 路径 | 版本 | 给谁用 | 怎么调用秒哒 |
 | --- | --- | --- | --- |
-| [`product/connector/miaoda-connector-workboddy`](product/connector/miaoda-connector-workboddy/skills/SKILL.md) | 连接器 `1.1.1`，要求 `miaoda` ≥ `1.0.4` | WorkBuddy 连接器 | 全局命令 `miaoda` |
-| [`product/expert/miaoda-expert-workboddy`](product/expert/miaoda-expert-workboddy/README.md) | `1.0.3` | WorkBuddy 专家市场 | 依赖已安装的连接器 `miaoda`，自身不带脚本 |
-| [`product/skill/miaoda-app-builder-workboddy`](product/skill/miaoda-app-builder-workboddy/README.md) | `1.3.20` | WorkBuddy Skill | `scripts/miaoda_api.py`（Python 标准库） |
+| [`product/connector/miaoda-connector-workbuddy`](product/connector/miaoda-connector-workbuddy/skills/SKILL.md) | 连接器 `1.1.1`，要求 `miaoda` ≥ `1.0.4` | WorkBuddy 连接器 | 全局命令 `miaoda` |
+| [`product/expert/miaoda-expert-workbuddy`](product/expert/miaoda-expert-workbuddy/README.md) | `1.0.3` | WorkBuddy 专家市场 | 依赖已安装的连接器 `miaoda`，自身不带脚本 |
+| [`product/skill/miaoda-app-builder-workbuddy`](product/skill/miaoda-app-builder-workbuddy/README.md) | `1.3.20` | WorkBuddy Skill | `scripts/miaoda_api.py`（Python 标准库） |
 | [`product/skill/miaoda-app-builder-qoder`](product/skill/miaoda-app-builder-qoder/README.md) | `1.1.5` | Qoder 插件源码 | `scripts/miaoda_api.py`（Python 3.10+，锁定依赖） |
 | [`skills/`](skills/README.md) | — | 预留 | 当前没有独立技能包 |
 | [`product/README.md`](product/README.md) | — | 目录索引 | 指向上面四个包 |
@@ -71,7 +71,7 @@
 
 ### WorkBuddy 连接器：`miaoda`
 
-连接器的安装、登录和最低版本写在 [`cli.json`](product/connector/miaoda-connector-workboddy/cli.json)。
+连接器的安装、登录和最低版本写在 [`cli.json`](product/connector/miaoda-connector-workbuddy/cli.json)。
 
 ```bash
 npm i -g miaoda-cli
@@ -86,20 +86,20 @@ miaoda status       # 浏览器授权完成后再执行一次，成功时输出 
 
 `miaoda login --no-browser` 只打印授权地址。`miaoda logout` 删除本地登录凭证。查询或生成失败时重新登录，不要靠 `logout` 来“修复”。
 
-已发布的 `miaoda` 二进制还接受 `miaoda login --api-key` 和环境变量 `MIAODA_TOKEN`。本仓库的连接器和专家不向用户索要 API key，登录入口以 `cli.json` 的 `miaoda login` 为准。专家路由见 [`agents/miaoda-app-builder.md`](product/expert/miaoda-expert-workboddy/agents/miaoda-app-builder.md)，命令细节见连接器技能：
+已发布的 `miaoda` 二进制还接受 `miaoda login --api-key` 和环境变量 `MIAODA_TOKEN`。本仓库的连接器和专家不向用户索要 API key，登录入口以 `cli.json` 的 `miaoda login` 为准。专家路由见 [`agents/miaoda-app-builder.md`](product/expert/miaoda-expert-workbuddy/agents/miaoda-app-builder.md)，命令细节见连接器技能：
 
-- [认证](product/connector/miaoda-connector-workboddy/skills/references/miaoda-auth.md)
-- [应用、版本、回收站、秒点](product/connector/miaoda-connector-workboddy/skills/references/miaoda-apps.md)
-- [创建与修改](product/connector/miaoda-connector-workboddy/skills/references/miaoda-generate.md)
-- [发布](product/connector/miaoda-connector-workboddy/skills/references/miaoda-publish.md)
-- [源码与本地预览](product/connector/miaoda-connector-workboddy/skills/references/miaoda-source.md)
+- [认证](product/connector/miaoda-connector-workbuddy/skills/references/miaoda-auth.md)
+- [应用、版本、回收站、秒点](product/connector/miaoda-connector-workbuddy/skills/references/miaoda-apps.md)
+- [创建与修改](product/connector/miaoda-connector-workbuddy/skills/references/miaoda-generate.md)
+- [发布](product/connector/miaoda-connector-workbuddy/skills/references/miaoda-publish.md)
+- [源码与本地预览](product/connector/miaoda-connector-workbuddy/skills/references/miaoda-source.md)
 
 ### WorkBuddy Skill：标准库脚本
 
 脚本路径相对技能目录解析，不依赖当前工作目录。API key 在秒哒「秒哒 Skill」页的「连接 WorkBuddy」区域复制。助手用 `login --stdin` 保存一次，不在回复里复述 key。
 
 ```bash
-SKILL_DIR="product/skill/miaoda-app-builder-workboddy"
+SKILL_DIR="product/skill/miaoda-app-builder-workbuddy"
 MIAODA_API="$SKILL_DIR/scripts/miaoda_api.py"
 python3 "$MIAODA_API" --help
 python3 "$MIAODA_API" login --stdin <<'MIAODA_KEY'
@@ -107,7 +107,7 @@ python3 "$MIAODA_API" login --stdin <<'MIAODA_KEY'
 MIAODA_KEY
 ```
 
-凭证优先级：`--api-key` > `MIAODA_API_KEY` > `login` 保存的文件。脚本不读 `.env`。说明见该目录的 [README](product/skill/miaoda-app-builder-workboddy/README.md) 和 [SKILL.md](product/skill/miaoda-app-builder-workboddy/SKILL.md)。
+凭证优先级：`--api-key` > `MIAODA_API_KEY` > `login` 保存的文件。脚本不读 `.env`。说明见该目录的 [README](product/skill/miaoda-app-builder-workbuddy/README.md) 和 [SKILL.md](product/skill/miaoda-app-builder-workbuddy/SKILL.md)。
 
 ### Qoder：锁定依赖的脚本
 
@@ -168,12 +168,6 @@ miaoda publish --app-id <appId> --wait
 
 ## 目录约定
 
-WorkBuddy 的三个目录名写成了 `workboddy`（少了一个 `i`）。这是已经对外使用的路径，本仓库保持不动：
-
-- `product/connector/miaoda-connector-workboddy`
-- `product/expert/miaoda-expert-workboddy`
-- `product/skill/miaoda-app-builder-workboddy`
-
 `.gitignore` 忽略 `.DS_Store`、`__pycache__`、`*.pyc`、虚拟环境和 `*.zip`。发布用的 zip 因此不会被普通 `git add` 收进去；确需提交时使用 `git add -f path/to/release.zip`。
 
 ## 打包
@@ -182,9 +176,9 @@ WorkBuddy 的三个目录名写成了 `workboddy`（少了一个 `i`）。这是
 
 | 目录 | 默认 zip | 包里有什么 |
 | --- | --- | --- |
-| [`product/connector/miaoda-connector-workboddy`](product/connector/miaoda-connector-workboddy/README.md) | `product/connector/miaoda-connector.zip` | `cli.json`、`connector-meta.json`、`icon.svg`、`skills/` |
-| [`product/expert/miaoda-expert-workboddy`](product/expert/miaoda-expert-workboddy/README.md) | `product/expert/miaoda-expert.zip` | `.codebuddy-plugin/`、`agents/`、`avatars/`，根目录就是插件根 |
-| [`product/skill/miaoda-app-builder-workboddy`](product/skill/miaoda-app-builder-workboddy/README.md) | `product/skill/miaoda-app-builder.zip` | 顶层目录名 `miaoda-app-builder`。不含 `tests/`、该目录的 README、`build.sh`、`__pycache__/`、`*.pyc`、`.DS_Store` |
+| [`product/connector/miaoda-connector-workbuddy`](product/connector/miaoda-connector-workbuddy/README.md) | `product/connector/miaoda-connector.zip` | `cli.json`、`connector-meta.json`、`icon.svg`、`skills/` |
+| [`product/expert/miaoda-expert-workbuddy`](product/expert/miaoda-expert-workbuddy/README.md) | `product/expert/miaoda-expert.zip` | `.codebuddy-plugin/`、`agents/`、`avatars/`，根目录就是插件根 |
+| [`product/skill/miaoda-app-builder-workbuddy`](product/skill/miaoda-app-builder-workbuddy/README.md) | `product/skill/miaoda-app-builder.zip` | 顶层目录名 `miaoda-app-builder`。不含 `tests/`、该目录的 README、`build.sh`、`__pycache__/`、`*.pyc`、`.DS_Store` |
 | [`product/skill/miaoda-app-builder-qoder`](product/skill/miaoda-app-builder-qoder/README.md) | `product/skill/miaoda-qoder.zip` | 只含 `scripts/package_plugin.py` 白名单里的六个路径 |
 
 根目录 `ci.yml` 调用的是仓库根上的 `build.sh` 和 `publish.sh`。那两个文件不在本仓库，也不是上面这四个脚本。

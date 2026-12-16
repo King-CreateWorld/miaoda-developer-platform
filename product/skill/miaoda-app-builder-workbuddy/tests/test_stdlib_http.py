@@ -14,7 +14,7 @@ from unittest.mock import patch
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "miaoda_api.py"
-spec = importlib.util.spec_from_file_location("miaoda_api_workboddy", SCRIPT)
+spec = importlib.util.spec_from_file_location("miaoda_api_workbuddy", SCRIPT)
 miaoda = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(miaoda)
 
