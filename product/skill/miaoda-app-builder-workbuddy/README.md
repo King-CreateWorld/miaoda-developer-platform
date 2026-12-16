@@ -2,6 +2,8 @@
 
 这是 WorkBuddy 渠道的秒哒应用开发 skill 包。它通过随包提供的 `scripts/miaoda_api.py` 调用秒哒平台，支持应用创建、需求澄清、应用修改、内容产物生成、应用发布和产物下载。
 
+本目录的命令入口是 `scripts/miaoda_api.py`（下文的 `$MIAODA_API`）。鉴权是 API key：`login --stdin`、环境变量 `MIAODA_API_KEY` 或 `--api-key`。
+
 ## 3 分钟上手
 
 所有平台操作都通过 skill 内的 CLI 完成。调用方应从 `SKILL.md` 或本文件所在目录解析脚本路径，不依赖当前工作目录。
@@ -80,56 +82,28 @@ CLI 不读取 `.env` 文件。不要把真实 API key 写入 skill 文件、示�
 | `references/examples_zh.md` | 中文市场展示和请求示例 |
 | `references/examples_en.md` | English market examples and request patterns |
 | `scripts/miaoda_api.py` | 随包提供的标准库 HTTP CLI |
-| `tests/validate_skill.py` | 打包前静态一致性检查 |
-| `tests/test_stdlib_http.py` | 无网络的标准库 HTTP 离线测试 |
-| `tests/test_delivery_rules.py` | WorkBuddy 交付规则回归检查 |
-
-## 本地验证
-
-在 skill 目录外也可以执行以下检查。
-
-```bash
-python3 -B /absolute/path/to/miaoda-app-builder-workboddy/tests/validate_skill.py
-python3 -B /absolute/path/to/miaoda-app-builder-workboddy/tests/test_stdlib_http.py
-python3 -B /absolute/path/to/miaoda-app-builder-workboddy/tests/test_delivery_rules.py
-python3 -B /absolute/path/to/miaoda-app-builder-workboddy/scripts/miaoda_api.py --help
-```
-
-在 `miaoda-app-builder-workboddy/` 目录内检查交付规则（目录外调用时使用测试脚本的绝对路径）。
-
-```bash
-python3 -B tests/test_delivery_rules.py
-```
-
-检查所有子命令的帮助信息。
-
-```bash
-for command in \
-  login logout list-apps app-detail chat generate-app cancel-chat trajectory \
-  get-context-id conversation-history fetch-trajectory publish \
-  publish-status download-source list-task-files download-task-file
-do
-  python3 /absolute/path/to/miaoda-app-builder-workboddy/scripts/miaoda_api.py \
-    "$command" --help >/dev/null || exit 1
-done
-```
-
-仓库中的离线评测套件针对原始 `miaoda-app-builder`（使用 requests），不验证 WorkBuddy 副本的标准库 HTTP 或交付规则，不能替代上面的 WorkBuddy 检查。以下命令从仓库根目录执行。
-
-```bash
-python3 miaoda-app-builder-eval/tests/run_all.py
-```
+| `build.sh` | 打出上传用的 zip |
 
 ## 包身份和打包
 
 WorkBuddy 渠道目录和业务 skill 身份分开维护。
 
 ```text
-目录名：miaoda-app-builder-workboddy
+目录名：miaoda-app-builder-workbuddy
 name：miaoda-app-builder
 ownerId：miaoda-app-builder
 slug：miaoda-app-builder
 version：1.3.20
 ```
 
-上传时将整个目录压缩为 ZIP，并把 ZIP 内的顶层目录命名为 `miaoda-app-builder`（与 frontmatter `name` 一致）；本地目录 `miaoda-app-builder-workboddy/` 保持不变。打包时排除 `tests/`、`README.md`、`__pycache__/`、`*.pyc` 和 `.DS_Store`。
+在本目录执行：
+
+```bash
+sh build.sh
+# 或指定尚不存在的输出路径
+sh build.sh /tmp/miaoda-app-builder.zip
+```
+
+省略参数时，zip 写到 `product/skill/miaoda-app-builder.zip`。目标已存在时脚本退出，不覆盖。
+
+zip 内的顶层目录名是 `miaoda-app-builder`（与 frontmatter `name` 一致），不是磁盘上的 `miaoda-app-builder-workbuddy/`。包内不包含 `tests/`、本 README、`build.sh`、`__pycache__/`、`*.pyc` 和 `.DS_Store`。

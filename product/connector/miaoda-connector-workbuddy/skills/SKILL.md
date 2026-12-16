@@ -14,6 +14,17 @@ author: miaoda
 
 本文件负责选入口、登录态和通用规则；具体参数、输出字段和状态流转按对应 reference 查阅，不重复加载不相关文档。以下相对路径均相对于技能目录。
 
+本技能调用的可执行文件是 `miaoda`，来自 npm 包 `miaoda-cli`。WorkBuddy 按连接器根目录的 `cli.json`（本文件的上一级）安装和登录：
+
+```bash
+npm i -g miaoda-cli
+miaoda --version    # 不低于 1.0.4；需要 Node.js >= 18
+miaoda login
+miaoda status
+```
+
+国内源可以用 `cli.json` 里的 `https://registry.npmmirror.com`。包名是 `miaoda-cli`。不要安装 `@lark-apaas/miaoda-cli`，那是另一个产品。
+
 ## 认证
 
 尚未确认登录态时先执行 `miaoda status`，已登录直接调用业务命令，不重复登录，也不用 `logout` 修复普通业务错误。

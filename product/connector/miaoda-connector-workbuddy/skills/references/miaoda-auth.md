@@ -35,3 +35,4 @@ miaoda logout            # 删除本地登录凭证
 - 不在回复中复述 token、授权码或本地凭证文件内容。
 - 凭证失效时重新走登录流程，不通过 `logout` 修复查询、生成或发布失败。
 - 重新登录后从失败的那一步重查状态，不假定中断的生成或发布已经成功。
+- 本连接器的登录入口以 `cli.json` 为准：`miaoda login`、`miaoda status`、`miaoda logout`。

@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """
-Miaoda Platform API CLI Client
+Miaoda Qoder skill CLI (scripts/miaoda_api.py).
+
+This is the API-key client shipped with the Qoder plugin. It is a different
+program from the npm `miaoda` command (package `miaoda-cli`). This script has
+no login or cancel-chat subcommand.
 
 Usage:
-    python miaoda_api.py [--api-key <token>] <command> [options]
+    python3 scripts/miaoda_api.py [--api-key <token>] <command> [options]
 
 Environment variables:
     MIAODA_API_KEY    - Bearer token (alternative to --api-key)
@@ -1320,8 +1324,10 @@ def build_parser() -> argparse.ArgumentParser:
     """Construct and return the top-level argument parser with all subcommands."""
     parser = argparse.ArgumentParser(
         description=(
-            "Miaoda Platform API CLI. Authenticated requests always go to "
-            f"{API_BASE_URL} (not configurable)."
+            "Miaoda Qoder skill CLI (scripts/miaoda_api.py), API-key client. "
+            "The connector's device-login binary is npm package miaoda-cli. "
+            f"Authenticated requests always go to {API_BASE_URL} (not configurable). "
+            "Set MIAODA_API_KEY or pass --api-key. This CLI has no login subcommand."
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )

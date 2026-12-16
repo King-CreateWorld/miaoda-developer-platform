@@ -14,9 +14,9 @@ DIGEST = "dfa4f0ce9da6a6d7670d49b98f15886b4ff118931bfb260ced49121515f229fb"
 # Only these three reviewed files differ from the pinned public release.
 REVIEWED = {
     "skills/miaoda-app-builder/SKILL.md":
-        "fa0adf13519d06875358b4d266a1a3969edb1a2b96be501e17c8cca70529f5f4",
+        "5e53a798156020d546413ff18a698dfbc892d5b3b2e68e804dcb17a059e8d5e9",
     "skills/miaoda-app-builder/scripts/miaoda_api.py":
-        "0c6b58645de7e1e7f0818b0b2c91620fbf4aa2849bafe30fd9d81c2da980cf14",
+        "7e111c140cab51da94f1ca9f6beca4c636506525b882529a2fbeeee882c5c911",
     "skills/miaoda-app-builder/scripts/miaoda_runtime.py":
         "13d3e7e92259abbefb01dd6a2543c6564a640e5895ae922fa1ca5b205a2e761c",
 }
