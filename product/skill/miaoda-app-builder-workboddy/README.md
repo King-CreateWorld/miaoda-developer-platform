@@ -82,41 +82,7 @@ CLI 不读取 `.env` 文件。不要把真实 API key 写入 skill 文件、示�
 | `references/examples_zh.md` | 中文市场展示和请求示例 |
 | `references/examples_en.md` | English market examples and request patterns |
 | `scripts/miaoda_api.py` | 随包提供的标准库 HTTP CLI |
-| `tests/validate_skill.py` | 打包前静态一致性检查 |
-| `tests/test_stdlib_http.py` | 无网络的标准库 HTTP 离线测试 |
-| `tests/test_delivery_rules.py` | WorkBuddy 交付规则回归检查 |
-
-## 本地验证
-
-在 skill 目录外也可以执行以下检查。
-
-```bash
-python3 -B /absolute/path/to/miaoda-app-builder-workboddy/tests/validate_skill.py
-python3 -B /absolute/path/to/miaoda-app-builder-workboddy/tests/test_stdlib_http.py
-python3 -B /absolute/path/to/miaoda-app-builder-workboddy/tests/test_delivery_rules.py
-python3 -B /absolute/path/to/miaoda-app-builder-workboddy/scripts/miaoda_api.py --help
-```
-
-在 `miaoda-app-builder-workboddy/` 目录内检查交付规则（目录外调用时使用测试脚本的绝对路径）。
-
-```bash
-python3 -B tests/test_delivery_rules.py
-```
-
-检查所有子命令的帮助信息。
-
-```bash
-for command in \
-  login logout list-apps app-detail chat generate-app cancel-chat trajectory \
-  get-context-id conversation-history fetch-trajectory publish \
-  publish-status download-source list-task-files download-task-file
-do
-  python3 /absolute/path/to/miaoda-app-builder-workboddy/scripts/miaoda_api.py \
-    "$command" --help >/dev/null || exit 1
-done
-```
-
-本仓库不包含 `miaoda-app-builder-eval`。上面三条测试和 `--help` 循环就是这个 WorkBuddy 副本的离线检查，不要到仓库根目录去运行一个不存在的评测脚本。
+| `build.sh` | 打出上传用的 zip |
 
 ## 包身份和打包
 
@@ -130,4 +96,14 @@ slug：miaoda-app-builder
 version：1.3.20
 ```
 
-上传时将整个目录压缩为 ZIP，并把 ZIP 内的顶层目录命名为 `miaoda-app-builder`（与 frontmatter `name` 一致）；本地目录 `miaoda-app-builder-workboddy/` 保持不变。打包时排除 `tests/`、`README.md`、`__pycache__/`、`*.pyc` 和 `.DS_Store`。
+在本目录执行：
+
+```bash
+sh build.sh
+# 或指定尚不存在的输出路径
+sh build.sh /tmp/miaoda-app-builder.zip
+```
+
+省略参数时，zip 写到 `product/skill/miaoda-app-builder.zip`。目标已存在时脚本退出，不覆盖。
+
+zip 内的顶层目录名是 `miaoda-app-builder`（与 frontmatter `name` 一致）。磁盘上的目录名 `miaoda-app-builder-workboddy/` 不变。包内不包含 `tests/`、本 README、`build.sh`、`__pycache__/`、`*.pyc` 和 `.DS_Store`。

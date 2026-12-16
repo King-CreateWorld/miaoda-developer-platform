@@ -24,7 +24,7 @@
 - [命令对照](#命令对照)
 - [一条最短路径](#一条最短路径)
 - [目录约定](#目录约定)
-- [本地检查](#本地检查)
+- [打包](#打包)
 - [许可证](#许可证)
 
 </details>
@@ -178,24 +178,20 @@ WorkBuddy 的三个目录名写成了 `workboddy`（少了一个 `i`）。这是
 - `product/expert/miaoda-expert-workboddy`
 - `product/skill/miaoda-app-builder-workboddy`
 
-上传 WorkBuddy skill 时，zip 内的顶层目录名是 `miaoda-app-builder`，与技能 `name` 一致；磁盘上的目录名不变。专家包在 `product/expert/` 下打包，zip 根就是插件根。细节见各包 README。
-
 `.gitignore` 忽略 `.DS_Store`、`__pycache__`、`*.pyc`、虚拟环境和 `*.zip`。发布用的 zip 因此不会被普通 `git add` 收进去；确需提交时使用 `git add -f path/to/release.zip`。
 
-根目录 `ci.yml` 是百度构建配置，里面的 `build.sh` 和 `publish.sh` 不在本仓库。
+## 打包
 
-## 本地检查
+四个能力目录各自有 `build.sh`。在该目录执行 `sh build.sh`；也可以把尚不存在的 zip 路径作为第一个参数。默认产物被 `.gitignore` 忽略。
 
-WorkBuddy skill 的离线检查在该目录内执行：
+| 目录 | 默认 zip | 包里有什么 |
+| --- | --- | --- |
+| [`product/connector/miaoda-connector-workboddy`](product/connector/miaoda-connector-workboddy/README.md) | `product/connector/miaoda-connector.zip` | `cli.json`、`connector-meta.json`、`icon.svg`、`skills/` |
+| [`product/expert/miaoda-expert-workboddy`](product/expert/miaoda-expert-workboddy/README.md) | `product/expert/miaoda-expert.zip` | `.codebuddy-plugin/`、`agents/`、`avatars/`，根目录就是插件根 |
+| [`product/skill/miaoda-app-builder-workboddy`](product/skill/miaoda-app-builder-workboddy/README.md) | `product/skill/miaoda-app-builder.zip` | 顶层目录名 `miaoda-app-builder`。不含 `tests/`、该目录的 README、`build.sh`、`__pycache__/`、`*.pyc`、`.DS_Store` |
+| [`product/skill/miaoda-app-builder-qoder`](product/skill/miaoda-app-builder-qoder/README.md) | `product/skill/miaoda-qoder.zip` | 只含 `scripts/package_plugin.py` 白名单里的六个路径 |
 
-```bash
-python3 -B product/skill/miaoda-app-builder-workboddy/tests/validate_skill.py
-python3 -B product/skill/miaoda-app-builder-workboddy/tests/test_stdlib_http.py
-python3 -B product/skill/miaoda-app-builder-workboddy/tests/test_delivery_rules.py
-python3 -B product/skill/miaoda-app-builder-workboddy/scripts/miaoda_api.py --help
-```
-
-Qoder 的打包和与市场包对照的方法写在 [Qoder README](product/skill/miaoda-app-builder-qoder/README.md)。本仓库不包含 `miaoda-app-builder-eval`。
+根目录 `ci.yml` 调用的是仓库根上的 `build.sh` 和 `publish.sh`。那两个文件不在本仓库，也不是上面这四个脚本。
 
 ## 许可证
 

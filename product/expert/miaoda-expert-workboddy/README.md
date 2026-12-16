@@ -14,11 +14,6 @@ WorkBuddy 专家市场里的单专家包。资产标识是 `miaoda-expert`，展
 
 ## 打包
 
-在 `product/expert/` 下打包，zip 根目录就是插件根，不套 `miaoda-expert-workboddy/` 这一层。排除本 README 和 `.DS_Store`。
+在本目录执行 `sh build.sh`。可选的第一个参数是 zip 路径；省略时写到 `product/expert/miaoda-expert.zip`。目标已存在时脚本退出，不覆盖。
 
-```bash
-cd product/expert/miaoda-expert-workboddy
-zip -r ../miaoda-expert.zip \
-  .codebuddy-plugin agents avatars \
-  -x '*.DS_Store'
-```
+zip 根就是插件根，不套 `miaoda-expert-workboddy/` 这一层。里面只有 `.codebuddy-plugin/`、`agents/` 和 `avatars/`。本 README、`build.sh` 和 `.DS_Store` 不进入包。
