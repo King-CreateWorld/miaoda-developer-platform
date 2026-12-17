@@ -119,7 +119,7 @@ def test_source_has_no_third_party_http_client():
 def test_versions_match():
     plugin = json.loads((ROOT / ".qoder-plugin" / "plugin.json").read_text(encoding="utf-8"))
     market = json.loads((ROOT / ".qoder" / "marketplace.json").read_text(encoding="utf-8"))
-    assert miaoda.VERSION == "1.1.6"
+    assert miaoda.VERSION == "1.1.7"
     assert miaoda.CLIENT == "qoder"
     assert plugin["version"] == miaoda.VERSION
     assert market["version"] == miaoda.VERSION
@@ -372,7 +372,7 @@ def test_download_policy_and_output_directory():
         else:
             raise AssertionError("existing file was overwritten")
     assert saved.requests[0][0].get_header("Authorization") is None
-    assert saved.requests[0][0].get_header("User-agent") == "miaoda-app-builder/qoder-1.1.6"
+    assert saved.requests[0][0].get_header("User-agent") == f"miaoda-app-builder/qoder-{miaoda.VERSION}"
 
 
 def test_cli_starts_without_third_party_packages():

@@ -7,6 +7,9 @@ program from the npm `miaoda` command (package `miaoda-cli`). This script has
 no login or cancel-chat subcommand. HTTP is implemented with the Python
 standard library; the script does not install third-party packages.
 
+Requires Python 3.9 or newer: annotations use PEP 585 builtin generics
+(`list[...]`, `tuple[...]`), and those annotations are evaluated on import.
+
 Usage:
     python3 scripts/miaoda_api.py [--api-key <token>] <command> [options]
 
@@ -37,7 +40,7 @@ from typing import Optional
 
 API_BASE_URL = "https://api.miaoda.cn"
 _API_HOST = "api.miaoda.cn"
-VERSION = "1.1.6"
+VERSION = "1.1.7"
 CLIENT = "qoder"
 QUERY_MODES = ("standard", "pro", "ultra")
 DEFAULT_QUERY_MODE = "standard"
