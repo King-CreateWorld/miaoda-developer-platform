@@ -41,7 +41,7 @@
 
 | 路径 | 版本 | 给谁用 | 怎么调用秒哒 |
 | --- | --- | --- | --- |
-| [`product/connector/miaoda-connector-workbuddy`](product/connector/miaoda-connector-workbuddy/skills/SKILL.md) | 连接器 `1.1.1`，要求 `miaoda` ≥ `1.0.4` | WorkBuddy 连接器 | 全局命令 `miaoda` |
+| [`product/connector/miaoda-connector-workbuddy`](product/connector/miaoda-connector-workbuddy/skills/SKILL.md) | 连接器 `1.1.2`，要求 `miaoda` ≥ `1.0.4` | WorkBuddy 连接器 | 全局命令 `miaoda` |
 | [`product/expert/miaoda-expert-workbuddy`](product/expert/miaoda-expert-workbuddy/README.md) | `1.0.3` | WorkBuddy 专家市场 | 依赖已安装的连接器 `miaoda`，自身不带脚本 |
 | [`product/skill/miaoda-app-builder-workbuddy`](product/skill/miaoda-app-builder-workbuddy/README.md) | `1.3.20` | WorkBuddy Skill | `scripts/miaoda_api.py`（Python 标准库） |
 | [`product/skill/miaoda-app-builder-qoder`](product/skill/miaoda-app-builder-qoder/README.md) | `1.1.5` | Qoder 插件源码 | `scripts/miaoda_api.py`（Python 3.10+，锁定依赖） |
