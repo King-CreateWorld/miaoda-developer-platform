@@ -26,9 +26,8 @@ argument-hint: 要做的应用描述，或已有秒哒应用的修改需求
 
 1. 打开[秒哒官网](https://www.miaoda.cn/)并登录，点击左下角头像 →「秒哒 Skill」→「复制密钥」。首次打开会自动创建 Key。点「刷新密钥」会使旧 Key 失效。Key 的权限与当前协作空间一致。
 2. 把 Key 配置为 `MIAODA_API_KEY`。本地任务要把变量设在**启动 Qoder 的环境**里，并退出后从该环境重新启动 Qoder。在另一个终端临时设置的变量不会传给已经打开的 Qoder。云端任务要在对应的云端运行环境里配置。用户自行填写 Key，Agent 不在对话、命令参数、日志或文件中收集或记录它。可以在任务环境里运行 `python3 -c "import os; print('configured' if os.environ.get('MIAODA_API_KEY') else 'missing')"` 检查是否读得到变量。
-3. 运行脚本需要 Python 3.10+。首次运行会按 `requirements.txt` 的版本和哈希，在用户目录 `~/.miaoda-app-builder/python/` 创建独立环境并安装依赖，后续自动复用。看到依赖安装错误时，把实际报错告诉用户。
+3. 脚本只用 Python 标准库，不安装第三方包，也不会创建虚拟环境。用系统里的 `python3` 直接运行。
 4. **网络访问与数据流向**（写死在代码里，不能通过参数或环境变量修改）：
-   - 首次准备依赖时从 PyPI 下载锁定的 Python 包，安装进程不会收到秒哒 API Key。
    - 秒哒官方接口 `https://api.miaoda.cn`：发送 API Key（`Authorization` 请求头）和你的需求文本、应用 ID、会话 ID、发布参数。所有带 Key 的请求只发往这个地址，不跟随跳转。
    - 文件下载（`download-source`、`download-task-file`）：只访问接口返回的 HTTPS 下载地址，主机必须属于 `*.bcebos.com`、`*.miaoda.cn`、`*.appmiaoda.com`，每次跳转都会重新校验，最多 3 次；下载请求**不带** API Key，也不发送你的输入内容。
    - 下载的文件只保存在当前工作目录下的 `miaoda-downloads/` 里，`--output` 只接受文件名，不覆盖已有文件。
@@ -43,7 +42,7 @@ argument-hint: 要做的应用描述，或已有秒哒应用的修改需求
 1. 执行 `python3 scripts/miaoda_api.py list-apps --brief`。
 2. 返回应用列表即确认连接成功，新账号返回空数组也算成功。确认后进入 Step 1。
 3. 提示 `Error: API key required` 或 `IAM access key validation failed` 时，给出[秒哒官网](https://www.miaoda.cn/)和上面的配置步骤，等用户配好后再验证。
-4. 提示依赖安装失败时，告知用户实际原因，例如 Python 版本不足或无法访问 PyPI。安装成功前暂停业务调用。
+4. 脚本无法启动时，把实际报错告诉用户，先不要继续业务调用。
 
 ### Step 1 — 判断任务类型并收集参数
 
@@ -426,9 +425,9 @@ All commands are executed via the CLI script.
   or in the cloud task environment for a cloud task. Restart the local app
   from the configured environment so its tasks can read the variable.
 * Never print, log, or write the key value into files or replies.
-* Python 3.10 or newer is required. The CLI prepares and reuses an isolated
-  environment from the hash-locked requirements on first run. Report setup
-  errors before attempting an API call.
+* The CLI uses only the Python standard library. It does not install packages
+  or create a virtual environment. If the script fails to start, report the
+  error before attempting an API call.
 * Verify the setup with `python3 scripts/miaoda_api.py list-apps --brief`.
   An empty application list also confirms the connection.
 
@@ -1283,32 +1282,6 @@ The configured `MIAODA_API_KEY` is invalid or missing.
 3. Set `MIAODA_API_KEY` in the environment that runs the Qoder task. For a local
    task, restart Qoder from the configured environment. Run `list-apps --brief`
    again to verify the connection.
-
----
-
-## NotOpenSSLWarning
-
-**Symptom:**
-
-```
-NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+,
-currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'
-```
-
-**Cause:**
-
-macOS uses LibreSSL by default, but urllib3 v2 recommends OpenSSL.
-
-**Impact:**
-
-This is a **warning only**. API calls still work correctly.
-
-**Resolution (optional):**
-
-Do not downgrade urllib3 (that would bypass the pinned, hash-checked
-dependencies in `requirements.txt`). Use a Python 3.10+ interpreter built
-against OpenSSL (for example from python.org or Homebrew), or ignore the
-warning - it doesn't affect functionality.
 
 ---
 

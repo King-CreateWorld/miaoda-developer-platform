@@ -44,7 +44,7 @@
 | [`product/connector/miaoda-connector-workbuddy`](product/connector/miaoda-connector-workbuddy/skills/SKILL.md) | 连接器 `1.1.2`，要求 `miaoda` ≥ `1.0.4` | WorkBuddy 连接器 | 全局命令 `miaoda` |
 | [`product/expert/miaoda-expert-workbuddy`](product/expert/miaoda-expert-workbuddy/README.md) | `1.0.3` | WorkBuddy 专家市场 | 依赖已安装的连接器 `miaoda`，自身不带脚本 |
 | [`product/skill/miaoda-app-builder-workbuddy`](product/skill/miaoda-app-builder-workbuddy/README.md) | `1.3.20` | WorkBuddy Skill | `scripts/miaoda_api.py`（Python 标准库） |
-| [`product/skill/miaoda-app-builder-qoder`](product/skill/miaoda-app-builder-qoder/README.md) | `1.1.5` | Qoder 插件源码 | `scripts/miaoda_api.py`（Python 3.10+，锁定依赖） |
+| [`product/skill/miaoda-app-builder-qoder`](product/skill/miaoda-app-builder-qoder/README.md) | `1.1.6` | Qoder 插件源码 | `scripts/miaoda_api.py`（Python 标准库） |
 | [`skills/`](skills/README.md) | — | 预留 | 当前没有独立技能包 |
 | [`product/README.md`](product/README.md) | — | 目录索引 | 指向上面四个包 |
 
@@ -59,7 +59,7 @@
 | | `miaoda` | WorkBuddy `miaoda_api.py` | Qoder `miaoda_api.py` |
 | --- | --- | --- | --- |
 | 安装物 | npm 包 [`miaoda-cli`](https://www.npmjs.com/package/miaoda-cli) | 技能目录里的脚本 | 插件源码里的脚本 |
-| 运行时 | Node.js ≥ 18 | Python 3 标准库，无第三方依赖 | Python 3.10+，首次运行按 `requirements.txt` 装锁定依赖 |
+| 运行时 | Node.js ≥ 18 | Python 3 标准库，无第三方依赖 | Python 3 标准库，无第三方依赖 |
 | 登录 | 设备授权：`miaoda login`，浏览器完成后 `miaoda status` | API key：`login` / `login --stdin` | API key：环境变量或 `--api-key`，没有 `login` 子命令 |
 | 凭证放在哪 | `~/.miaoda/token`（已发布的 `miaoda-cli`） | `~/.workbuddy/miaoda-app-builder/credentials.json`（Windows 为 `%USERPROFILE%\.workbuddy\miaoda-app-builder\credentials.json`） | 启动 Qoder 的环境里的 `MIAODA_API_KEY` |
 | 源码怎么到本地 | `projects pull`（会扣秒点，并解压） | `download-source` | `download-source`，文件只进 `./miaoda-downloads/` |
@@ -109,9 +109,9 @@ MIAODA_KEY
 
 凭证优先级：`--api-key` > `MIAODA_API_KEY` > `login` 保存的文件。脚本不读 `.env`。说明见该目录的 [README](product/skill/miaoda-app-builder-workbuddy/README.md) 和 [SKILL.md](product/skill/miaoda-app-builder-workbuddy/SKILL.md)。
 
-### Qoder：锁定依赖的脚本
+### Qoder：标准库脚本
 
-在插件技能根目录执行 `python3 scripts/miaoda_api.py`。Key 配置在启动 Qoder 的环境里，变量名是 `MIAODA_API_KEY`。获取步骤、网络边界和打包方式见 [Qoder README](product/skill/miaoda-app-builder-qoder/README.md) 与 [SKILL.md](product/skill/miaoda-app-builder-qoder/SKILL.md)。
+在插件技能根目录执行 `python3 scripts/miaoda_api.py`。脚本只使用 Python 标准库，不安装第三方依赖。Key 配置在启动 Qoder 的环境里，变量名是 `MIAODA_API_KEY`。获取步骤、网络边界和打包方式见 [Qoder README](product/skill/miaoda-app-builder-qoder/README.md) 与 [SKILL.md](product/skill/miaoda-app-builder-qoder/SKILL.md)。
 
 ```bash
 cd product/skill/miaoda-app-builder-qoder
@@ -179,7 +179,7 @@ miaoda publish --app-id <appId> --wait
 | [`product/connector/miaoda-connector-workbuddy`](product/connector/miaoda-connector-workbuddy/README.md) | `product/connector/miaoda-connector.zip` | `cli.json`、`connector-meta.json`、`icon.svg`、`skills/` |
 | [`product/expert/miaoda-expert-workbuddy`](product/expert/miaoda-expert-workbuddy/README.md) | `product/expert/miaoda-expert.zip` | `.codebuddy-plugin/`、`agents/`、`avatars/`，根目录就是插件根 |
 | [`product/skill/miaoda-app-builder-workbuddy`](product/skill/miaoda-app-builder-workbuddy/README.md) | `product/skill/miaoda-app-builder.zip` | 顶层目录名 `miaoda-app-builder`。不含 `tests/`、该目录的 README、`build.sh`、`__pycache__/`、`*.pyc`、`.DS_Store` |
-| [`product/skill/miaoda-app-builder-qoder`](product/skill/miaoda-app-builder-qoder/README.md) | `product/skill/miaoda-qoder.zip` | 只含 `scripts/package_plugin.py` 白名单里的六个路径 |
+| [`product/skill/miaoda-app-builder-qoder`](product/skill/miaoda-app-builder-qoder/README.md) | `product/skill/miaoda-qoder.zip` | 只含 `scripts/package_plugin.py` 白名单里的四个路径 |
 
 根目录 `ci.yml` 调用的是仓库根上的 `build.sh` 和 `publish.sh`。那两个文件不在本仓库，也不是上面这四个脚本。
 

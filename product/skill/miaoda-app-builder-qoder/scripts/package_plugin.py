@@ -7,7 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 META = (".qoder-plugin/plugin.json", ".qoder/marketplace.json")
-SKILL = ("SKILL.md", "requirements.txt", "scripts/miaoda_api.py", "scripts/miaoda_runtime.py")
+SKILL = ("SKILL.md", "scripts/miaoda_api.py")
 
 
 def build(output):
