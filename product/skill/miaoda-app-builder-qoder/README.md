@@ -8,15 +8,17 @@
 
 | 仓库文件 | Qoder 插件内的位置 |
 |---|---|
-| `SKILL.md`、`requirements.txt` | `skills/miaoda-app-builder/` 下 |
-| `scripts/miaoda_api.py`、`scripts/miaoda_runtime.py` | `skills/miaoda-app-builder/scripts/` 下 |
+| `SKILL.md` | `skills/miaoda-app-builder/SKILL.md` |
+| `scripts/miaoda_api.py` | `skills/miaoda-app-builder/scripts/miaoda_api.py` |
 | `.qoder-plugin/plugin.json`、`.qoder/marketplace.json` | 保留原路径 |
 
 白名单写在 `scripts/package_plugin.py`。本 README、`build.sh` 和 `scripts/package_plugin.py` 都不在名单里，因此不会进入插件。不要复制 WorkBuddy 的渠道标识、版本或元数据。使用、鉴权和异常处理见 [SKILL.md](SKILL.md)。
 
+脚本只用 Python 标准库，不安装、不锁定第三方依赖。
+
 ## 打包
 
-在本目录执行（Python 3.10+）：
+在本目录执行：
 
 ```sh
 sh build.sh
@@ -24,10 +26,10 @@ sh build.sh
 sh build.sh /tmp/miaoda-qoder.zip
 ```
 
-省略参数时，zip 写到 `product/skill/miaoda-qoder.zip`。目标已存在时脚本退出，不覆盖。`build.sh` 调用 `scripts/package_plugin.py`，成员只有上表里的六个路径。
+省略参数时，zip 写到 `product/skill/miaoda-qoder.zip`。目标已存在时脚本退出，不覆盖。`build.sh` 调用 `scripts/package_plugin.py`，成员只有上表里的四个路径。
 
 ## 版本
 
-[市场条目](https://qoder.com.cn/marketplace/plugin?id=miaoda-app-builder) · [官方包记录](https://qoder.com.cn/apphub/api/v1/marketplace/plugins/miaoda-app-builder/detail)。核对日期：2026-12-08。发布方 baidu-miaoda，插件与 CLI 均为 1.1.5，CLIENT 为 qoder。依赖文件首行的 1.1.4 是原包注释，未作版本依据。
+仓库记录的插件与 CLI 版本是 `1.1.6`，CLIENT 为 `qoder`。这一版的脚本只用 Python 标准库。
 
-本次入库以市场版 1.1.5 为基线。`chat` 和 `generate-app` 默认 `standard`，只接受 `standard`、`pro`、`ultra`。本次不发布市场新版。
+[市场条目](https://qoder.com.cn/marketplace/plugin?id=miaoda-app-builder) · [官方包记录](https://qoder.com.cn/apphub/api/v1/marketplace/plugins/miaoda-app-builder/detail)。核对日期：2026-12-08。发布方 baidu-miaoda，当时市场上的插件与 CLI 是 1.1.5。`chat` 和 `generate-app` 默认 `standard`，只接受 `standard`、`pro`、`ultra`。这次只改仓库源码，不发布市场新版。
