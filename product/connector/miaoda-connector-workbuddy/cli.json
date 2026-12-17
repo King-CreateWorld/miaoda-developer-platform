@@ -37,11 +37,6 @@
     "https://registry.npmjs.org"
   ],
   "authUrlDomain": "www.miaoda.cn",
-  "authDeviceFlow": {
-    "uriPattern": "(https?://[^\\s]*/device/activate[^\\s]*)",
-    "codeEmbeddedInUri": true,
-    "defaultExpiresInSeconds": 600
-  },
   "minWorkbuddyVersion": "5.0.0",
   "statusMatch": "Logged in"
 }

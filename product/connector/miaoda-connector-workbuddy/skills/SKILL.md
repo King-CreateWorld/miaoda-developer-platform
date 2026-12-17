@@ -4,7 +4,7 @@ description: 秒哒（Miaoda）应用搭建平台交互命令，支持通过自�
 metadata:
   requires: '{"bins": ["miaoda"]}'
   cliHelp: miaoda --help
-  ai.workbuddy.version: 1.1.1
+  ai.workbuddy.version: 1.1.2
 author: miaoda
 ---
 
