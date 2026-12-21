@@ -1,10 +1,6 @@
 #!/usr/bin/env python3
 """
-Miaoda WorkBuddy skill CLI (scripts/miaoda_api.py).
-
-This is the API-key client shipped with the WorkBuddy skill. It is a different
-program from the npm `miaoda` command (package `miaoda-cli`), which the
-WorkBuddy connector uses for device login.
+Miaoda API-key CLI. Channel settings live in the adjacent version.py.
 
 Usage:
     python3 miaoda_api.py [--api-key <token>] [--base-url <url>] <command> [options]
@@ -1641,13 +1637,9 @@ def reveal_task_file(base_url: str, api_key: str, app_id: str, filename: str) ->
 # CLI
 # ---------------------------------------------------------------------------
 
-CREDENTIALS_RELATIVE_PATH = Path(".workbuddy") / "miaoda-app-builder" / "credentials.json"
-API_KEY_GUIDE_SVG = "https://cdn.jsdelivr.net/gh/seiriosPlus/miaoda-assets@latest/get_apikey.svg"
-
-
 def credentials_path() -> Path:
     """Return the per-user credential path, resolved per call for test isolation."""
-    return Path.home() / CREDENTIALS_RELATIVE_PATH
+    return Path.home() / _version.CREDENTIALS_RELATIVE_PATH
 
 
 def _auth_warning(message: str) -> None:
@@ -1795,8 +1787,7 @@ def build_parser() -> argparse.ArgumentParser:
     """Construct and return the top-level argument parser with all subcommands."""
     parser = argparse.ArgumentParser(
         description=(
-            "Miaoda WorkBuddy skill CLI (scripts/miaoda_api.py), API-key client. "
-            "The connector's device-login binary is npm package miaoda-cli. "
+            f"Miaoda {_version.CHANNEL_NAME} skill CLI (scripts/miaoda_api.py), API-key client. "
             "Credential order: --api-key, then MIAODA_API_KEY, then login."
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -2218,15 +2209,11 @@ def main():
     if args.command == "logout":
         sys.exit(logout_command())
 
+    if _version.DEFAULT_HOST_ONLY and args.base_url.rstrip("/") != DEFAULT_BASE_URL:
+        parser.error(f"{_version.CHANNEL_NAME} only supports {DEFAULT_BASE_URL}")
     api_key = args.api_key or load_stored_api_key()
     if not api_key:
-        print(
-            "Error: API key required. Ask the user for the key once and run "
-            "`login --stdin` to store it (or `login` in a terminal), "
-            "set MIAODA_API_KEY, or pass --api-key.\n"
-            "Show the user this setup guide image: " + API_KEY_GUIDE_SVG,
-            file=sys.stderr,
-        )
+        print(_version.AUTH_HELP, file=sys.stderr)
         sys.exit(1)
     args.api_key = api_key
 

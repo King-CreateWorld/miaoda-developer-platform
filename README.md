@@ -4,7 +4,7 @@
 
 <h1 align="center">秒哒开放能力</h1>
 
-<p align="center">在 WorkBuddy 或 Qoder 中用自然语言创建、修改和发布秒哒应用。</p>
+<p align="center">在 WorkBuddy、Qoder 或 DeepSeek Harness 中用自然语言创建、修改和发布秒哒应用。</p>
 
 <p align="center">
   <a href="https://www.miaoda.cn">秒哒官网</a> ·
@@ -19,7 +19,7 @@
 
 ## 能力概览
 
-[秒哒](https://www.miaoda.cn) 是对话式应用搭建平台。你可以先描述想做的产品，再通过多轮对话补充需求、查看生成结果、修改应用，最后决定是否上线。本仓库提供 WorkBuddy 连接器、专家和技能，以及 Qoder 插件源码。
+[秒哒](https://www.miaoda.cn) 是对话式应用搭建平台。你可以先描述想做的产品，再通过多轮对话补充需求、查看生成结果、修改应用，最后决定是否上线。本仓库提供 WorkBuddy 连接器、专家和技能，以及 Qoder 和 DeepSeek Harness 插件源码。
 
 | 你想做什么 | 可以这样说 |
 | --- | --- |
@@ -30,7 +30,7 @@
 
 ## 选择接入方式
 
-按使用场景选择一个入口。WorkBuddy 专家复用连接器，两个技能各自提供 Python 脚本。
+按使用场景选择一个入口。WorkBuddy 专家复用连接器，DeepSeek Harness 插件复用 WorkBuddy 技能的 Python 客户端，渠道标识和本地凭据分开。
 
 | 使用场景 | 包与文档 | 版本 | 调用方式 |
 | --- | --- | --- | --- |
@@ -38,6 +38,7 @@
 | 通过「秒哒应用开发专家」对话搭建应用 | [WorkBuddy 专家](product/expert/miaoda-expert-workbuddy/README.md) | 1.0.3 | 依赖已安装的 `miaoda` 连接器 |
 | 在 WorkBuddy 使用 API key，或需要取消任务、下载任务文件 | [WorkBuddy 技能](product/skill/miaoda-app-builder-workbuddy/README.md) | 1.3.21 | 随包 Python 脚本，可本地保存 API key |
 | 在 Qoder 中搭建应用 | [Qoder 插件](product/skill/miaoda-app-builder-qoder/README.md) | 1.1.7 | 随包 Python 脚本，从环境读取 API key |
+| 在 DeepSeek Harness 中通过对话搭建应用 | [DSH 插件](product/skill/miaoda-app-builder-dsh/README.zh-CN.md) | 1.2.0 | 原生插件注册 `/miaoda-app-builder`，随包 Python 脚本 |
 
 ## 安装与登录
 
@@ -80,6 +81,10 @@ python3 "$MIAODA_API" list-apps --brief
 python3 product/skill/miaoda-app-builder-qoder/scripts/miaoda_api.py list-apps --brief
 ```
 
+### DeepSeek Harness 插件
+
+在「插件 → 添加插件」中输入 `github:seiriosPlus/miaoda_for_deepseek_harness`，安装后点击「立即启用」。在智能体会话中输入 `/miaoda-app-builder 列出我的秒哒应用`。首次使用时，在本机终端运行技能给出的登录命令，隐藏输入 API Key。详见[安装和授权](product/skill/miaoda-app-builder-dsh/README.zh-CN.md)。
+
 ## 快速开始
 
 以下示例使用连接器的 `miaoda` 命令。每一步都等命令退出并检查完整输出，再决定下一步。
@@ -121,7 +126,7 @@ miaoda publish --app-id $APP_ID --wait
 
 以下列出子命令。连接器使用 `miaoda`，技能使用各自的 `python3 scripts/miaoda_api.py`。参数和输出格式有差异，可在子命令后加 `--help` 查看。
 
-| 操作 | 连接器与专家 | WorkBuddy 技能 | Qoder 插件 |
+| 操作 | 连接器与专家 | WorkBuddy 技能与 DSH 插件 | Qoder 插件 |
 | --- | --- | --- | --- |
 | 认证 | `login`、`status`、`logout` | `login`、`logout` | 环境变量或全局参数 |
 | 应用列表与详情 | `list-apps`、`app-detail` | 同左 | 同左 |
@@ -136,12 +141,12 @@ miaoda publish --app-id $APP_ID --wait
 | 查询秒点、本地预览和编译 | `points`、`preview`、`build` | — | — |
 
 - **连接器**详见[应用与版本](product/connector/miaoda-connector-workbuddy/skills/references/miaoda-apps.md)、[创建与修改](product/connector/miaoda-connector-workbuddy/skills/references/miaoda-generate.md)、[发布](product/connector/miaoda-connector-workbuddy/skills/references/miaoda-publish.md)和[源码与本地开发](product/connector/miaoda-connector-workbuddy/skills/references/miaoda-source.md)。下载源码前请确认秒点消耗。
-- **WorkBuddy 技能**的输出解析、下载路径和交付规则见 [CLI 输出和状态契约](product/skill/miaoda-app-builder-workbuddy/references/contracts.md)。
+- **WorkBuddy 技能与 DSH 插件**共用 Python 脚本，登录路径按各渠道说明配置。通用输出解析和交付规则见 [CLI 输出和状态契约](product/skill/miaoda-app-builder-workbuddy/references/contracts.md)。
 - **Qoder 插件**只将文件下载到 `./miaoda-downloads/`。明确要求开启微信小程序渠道时才给 `publish` 加 `--enable-weapp-mini-program`。详见[命令说明](product/skill/miaoda-app-builder-qoder/references/commands.md)。
 
 ## 打包
 
-进入[对应包目录](product/README.md)执行 `sh build.sh`。也可将尚不存在的 zip 文件路径作为第一个参数，例如 `sh build.sh /tmp/miaoda-connector.zip`。目标已存在时脚本退出，不覆盖。
+进入[对应包目录](product/README.md)执行 `sh build.sh`。也可将尚不存在的输出文件路径作为第一个参数，例如 `sh build.sh /tmp/miaoda-connector.zip`。目标已存在时脚本退出，不覆盖。
 
 | 包 | 默认输出路径（相对仓库根目录） | 压缩包结构 |
 | --- | --- | --- |
@@ -149,6 +154,7 @@ miaoda publish --app-id $APP_ID --wait
 | WorkBuddy 专家 | `product/expert/miaoda-expert.zip` | 根目录含 `.codebuddy-plugin/`、`agents/`、`avatars/` |
 | WorkBuddy 技能 | `product/skill/miaoda-app-builder.zip` | 顶层为 `miaoda-app-builder/`，排除测试、README、构建脚本、Python 缓存和 `.DS_Store` |
 | Qoder 插件 | `product/skill/miaoda-qoder.zip` | 按[白名单](product/skill/miaoda-app-builder-qoder/scripts/package_plugin.py)包含插件元数据和 `skills/miaoda-app-builder/` |
+| DeepSeek Harness 插件 | `product/skill/dsh-plugin-miaoda.tgz` | npm bundle，含 Cordis 入口、Skill 和共享客户端。用 [export.py](product/skill/miaoda-app-builder-dsh/scripts/export.py) 同步到[分发仓库](https://github.com/seiriosPlus/miaoda_for_deepseek_harness) |
 
 ## 许可证
 

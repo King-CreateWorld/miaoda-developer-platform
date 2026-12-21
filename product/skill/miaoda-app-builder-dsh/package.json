@@ -1,0 +1,42 @@
+{
+  "name": "dsh-plugin-miaoda",
+  "version": "1.2.0",
+  "description": "Build, preview, modify and publish apps with Baidu Miaoda in DeepSeek Harness.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "SKILL.md",
+    "_meta.json",
+    "scripts/miaoda_api.py",
+    "scripts/version.py",
+    "references/*.md",
+    "icon.svg",
+    "locale/*.json",
+    "README.zh-CN.md"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "miaoda",
+    "秒哒"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seiriosPlus/miaoda_for_deepseek_harness.git"
+  },
+  "homepage": "https://github.com/baidubce/miaoda-developer-platform/tree/main/product/skill/miaoda-app-builder-dsh",
+  "license": "Apache-2.0"
+}
