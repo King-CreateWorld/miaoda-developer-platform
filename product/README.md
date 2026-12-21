@@ -8,5 +8,6 @@
 | [`expert/miaoda-expert-workbuddy`](expert/miaoda-expert-workbuddy/README.md) | WorkBuddy 专家，依赖上面的连接器 |
 | [`skill/miaoda-app-builder-workbuddy`](skill/miaoda-app-builder-workbuddy/README.md) | WorkBuddy Skill，随包 Python CLI |
 | [`skill/miaoda-app-builder-qoder`](skill/miaoda-app-builder-qoder/README.md) | Qoder 插件源码，随包 Python CLI |
+| [`skill/miaoda-app-builder-dsh`](skill/miaoda-app-builder-dsh/README.zh-CN.md) | DeepSeek Harness 原生插件，打包时复用 WorkBuddy 技能的 Python 客户端和参考文档 |
 
 每个能力目录用自己的 `build.sh` 打上传包，见 [根 README 的打包一节](../README.md#打包)。

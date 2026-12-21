@@ -29,3 +29,15 @@ PACKAGE_TYPES = ("skill", "connector", "expert")
 TYPE = "skill"
 if TYPE not in PACKAGE_TYPES:
     raise SystemExit(f"skill package type must be one of {', '.join(PACKAGE_TYPES)}")
+
+# The API client is shared by several distributions. Keep channel settings here.
+CHANNEL_NAME = "WorkBuddy"
+DEFAULT_HOST_ONLY = False
+CREDENTIALS_RELATIVE_PATH = Path(".workbuddy") / "miaoda-app-builder" / "credentials.json"
+API_KEY_GUIDE_SVG = "https://cdn.jsdelivr.net/gh/seiriosPlus/miaoda-assets@latest/get_apikey.svg"
+AUTH_HELP = (
+    "Error: API key required. Ask the user for the key once and run "
+    "`login --stdin` to store it (or `login` in a terminal), "
+    "set MIAODA_API_KEY, or pass --api-key.\n"
+    "Show the user this setup guide image: " + API_KEY_GUIDE_SVG
+)

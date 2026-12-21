@@ -53,6 +53,7 @@ miaoda-downloads/
 # 如果某次确实要把 zip 放进仓库，需要强制添加：
 #   git add -f path/to/release.zip
 *.zip
+*.tgz
 
 # --- 日志 ---
 *.log
