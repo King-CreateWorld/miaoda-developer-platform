@@ -1,6 +1,6 @@
 ---
 name: miaoda
-description: 秒哒（Miaoda）应用搭建平台交互命令，支持通过自然语言对话创建、生成、修改、发布网页/Web应用/小程序/移动App等。
+description: 秒哒（Miaoda），你的开发团队，支持通过自然语言对话创建、修改并发布网页、Web 应用、小程序及 iOS/安卓 App
 metadata:
   requires: '{"bins": ["miaoda"]}'
   cliHelp: miaoda --help
@@ -34,7 +34,7 @@ miaoda status    # 浏览器授权完成后查看登录状态，token 过期时�
 miaoda logout    # 删除本地登录凭证
 ```
 
-WorkBuddy 会等待浏览器授权完成并通过状态检查才显示已连接。手动调用时，`login` 打印授权地址后即返回，用户在浏览器完成授权，再执行一次 `miaoda status` 换取凭证。`status` 已登录时退出码为 `0` 并输出 `Logged in`，未登录、授权未完成或凭证失效时以退出码 `1` 结束。
+`miaoda login` 打印授权地址后即返回。用户在浏览器完成授权后，再执行一次 `miaoda status` 换取凭证并确认登录状态。根据 `miaoda status` 的输出判断登录态：输出包含 `Logged in` 表示已登录；提示 `未登录` 时再决定是否发起授权。不能仅凭退出码 `0` 判断已登录。
 
 ## 命令总览与详情索引
 
@@ -93,7 +93,7 @@ miaoda
 
 | 现象 | 处理 |
 | --- | --- |
-| `miaoda status` 退出码 `1`，或 stderr 含 `未登录`、`未找到有效的登录凭证` | 走 [认证](references/miaoda-auth.md)，不要用 `logout` 修复 |
+| `miaoda status` 输出含 `未登录`，或业务命令提示 `未找到有效的登录凭证` | 走 [认证](references/miaoda-auth.md)，不要用 `logout` 修复 |
 | stderr 含 `Token 已过期，刷新失败` 或 `Token 已过期且无 refresh_token` | 重新 `login` 后从失败步骤重查状态，不假定未完成的生成或发布已成功 |
 | `HTTP 404`、`HTTP 403` 或平台返回无权限 | 先 `list-apps --brief` 确认可访问的 `appId`，不要继续 `trajectory`、`chat` 或 `publish` |
 | `appFocus` 不在 `DESIGNING`、`RELEASED`、`RELEASE_FAILED` | 不调用 `publish`，按 [发布规则](references/miaoda-publish.md) 处理 |
