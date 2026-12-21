@@ -1,6 +1,6 @@
 ---
 name: miaoda
-description: 秒哒（Miaoda）应用搭建平台交互命令，支持通过自然语言对话创建、生成、修改、发布网页/Web应用/小程序/移动App等。
+description: 秒哒（Miaoda），你的软件工程师团队。支持通过自然语言对话创建、修改并发布网页、Web 应用、小程序及 iOS/安卓 App
 metadata:
   requires: '{"bins": ["miaoda"]}'
   cliHelp: miaoda --help
