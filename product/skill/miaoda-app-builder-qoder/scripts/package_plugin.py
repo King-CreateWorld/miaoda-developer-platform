@@ -7,11 +7,23 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 META = (".qoder-plugin/plugin.json", ".qoder/marketplace.json")
-SKILL = ("SKILL.md", "requirements.txt", "scripts/miaoda_api.py", "scripts/miaoda_runtime.py")
+REFERENCES = (
+    "references/commands.md",
+    "references/examples.md",
+    "references/lgui.md",
+    "references/lifecycle.md",
+)
+SKILL = ("SKILL.md", "scripts/miaoda_api.py", *REFERENCES)
 
 
 def build(output):
     output = Path(output)
+    found = sorted(path.name for path in (ROOT / "references").iterdir())
+    expected = sorted(Path(name).name for name in REFERENCES)
+    if found != expected:
+        raise SystemExit(
+            f"references/ is {found}, package allowlist expects {expected}"
+        )
     # Build beside the destination so the final name never points to a partial ZIP.
     with NamedTemporaryFile(dir=output.parent, prefix=".qoder-", suffix=".tmp",
                             delete=False) as tmp:

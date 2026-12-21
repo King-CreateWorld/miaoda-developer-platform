@@ -1,6 +1,6 @@
 # 秒哒开放能力仓库
 # 忽略系统垃圾、缓存和本地运行产物。不要忽略源码、技能正文或包元数据
-# （如 SKILL.md、_meta.json、plugin.json、cli.json、requirements.txt）。
+# （如 SKILL.md、_meta.json、plugin.json、cli.json）。
 
 # --- 操作系统 ---
 .DS_Store
