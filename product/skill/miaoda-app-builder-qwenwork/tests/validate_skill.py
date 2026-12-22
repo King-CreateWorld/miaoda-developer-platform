@@ -1,4 +1,4 @@
-"""Check the reviewed build and, separately, the original QwenWork 1.1.5 submission."""
+"""Check the reviewed build and, separately, the original QwenWork 1.1.6 package."""
 
 import argparse
 from hashlib import sha256
@@ -11,18 +11,23 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "miaoda-app-builder/"
-DIGEST = "9d4b8f4ee0c6cf7e6c772f9b47d9d4a267124e3cff0ebb2213cb7d1a0d69ea12"
+DIGEST = "f059a82b2be27561fd9860e2bfddcaf20117ef77d8fc5eefb3166ec920027d91"
 ORIGINAL_FILES = {
-    "SKILL.md": "1be6df8938fba82781677ac21b668e87f4f3e4971bb695b69527de8c372eab57",
-    "requirements.txt": "b55137209d5b227951eb82512222c3c45920ae29f8828ba8cdd942b1a640656a",
-    "scripts/miaoda_api.py": "386411f356be83013b53f61a95b33dd122f9056215d7a7446684f15770cb0bee",
-    "references/lgui.md": "15f34420639341de5ece77881cb311bde7fdad56995af04342677b5374b16e32",
+    "SKILL.md": "c1259a280022b61f257c29548a4e03eb304b3c715d48acdfbd06948c15895f4e",
+    "scripts/miaoda_api.py": "7ce4d3db391df8b37da092e1e681590362b76b9a0f5b9d219b888c60fffdc9e6",
+    "references/commands.md": "8881cd0e4cecf1da2f495ab40ba475b40880195dda5d0951e51bedf92abe5b66",
+    "references/lifecycle.md": "1f558fbd04ab04b6bca9ed62556299080566c028748a1ef08e48a33e58d3d53d",
+    "references/troubleshooting.md": "4e065028928536ff2ab58ee07ab5882a979011437e45f2a8341edff826964ec9",
+    "references/lgui.md": "aa975929d102fbda1dc7aa8d7ae45e9350e12a47c9918469a0f2bc849c55991f",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
 }
 
 
-# Only the CLI differs between the original archive and the public source build.
-FILES = {**ORIGINAL_FILES, "scripts/miaoda_api.py": "0babe8404dbfcfa1d997e7582d891da34a68f94e3187ccd219c4c4f53e747359"}
+FILES = {
+    **ORIGINAL_FILES,
+    "scripts/miaoda_api.py": "ccd01a13602e994c8c59fefa1a727f686a84303201219e7ff695d550c399c4d7",
+    "references/commands.md": "3f21a1cbdb68d93fcbd0800d0094ed322dc3c5892daf859ea86a428714964975",
+}
 
 
 def check_archive(path, expected):
@@ -32,7 +37,7 @@ def check_archive(path, expected):
             raise ValueError("Unexpected ZIP structure or CRC")
         for name, digest in expected.items():
             if sha256(z.read(PREFIX + name)).hexdigest() != digest:
-                raise ValueError(f"Unexpected 1.1.5 payload: {name}")
+                raise ValueError(f"Unexpected 1.1.6 payload: {name}")
 
 
 def validate(original):
@@ -69,10 +74,10 @@ def validate(original):
                                      str(rejected)], capture_output=True)
             if result.returncode == 0 or rejected.exists():
                 raise ValueError(f"Invalid input accepted: {case}")
-        print("PASS: five pinned files, reproducible ZIP, exclusions, overwrite and input guards")
+        print("PASS: seven pinned files, reproducible ZIP, exclusions, overwrite and input guards")
         print("ZIP SHA-256:", sha256(first).hexdigest())
         if original:
-            print("PASS: original ZIP verified separately; reviewed CLI has its own pinned digest")
+            print("PASS: original ZIP verified separately; reviewed CLI and command guide have separate digests")
 
 
 if __name__ == "__main__":

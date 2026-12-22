@@ -9,8 +9,6 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-import requests
-
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "miaoda_api.py"
 spec = importlib.util.spec_from_file_location("miaoda_qwenwork", SCRIPT)
 m = importlib.util.module_from_spec(spec)
@@ -162,6 +160,38 @@ class QwenWorkFlowTests(unittest.TestCase):
         self.post.assert_called_once()
         self.assertEqual(self.get.call_args.kwargs['params']['lastEventId'], 11)
 
+    def test_watch_failed_exit(self):
+        failed = evt(12, 'failed')
+        self.get.side_effect = [resp([evt(11)]), resp([failed])]
+        argv = ['cli', 'generate-app', '--app-id', 'a', '--context-id', 'c', '--watch']
+        with patch.dict(os.environ, {'MIAODA_API_KEY': 'offline-only'}), patch('sys.argv', argv):
+            with self.assertRaises(SystemExit) as stopped:
+                m.main()
+        self.assertEqual(stopped.exception.code, 1)
+        self.assertEqual(json.loads(self.stdout.getvalue().splitlines()[-1]), failed)
+        self.post.assert_called_once()
+
+    def test_fetch_replayed_terminal(self):
+        for state in ('completed', 'failed', 'canceled'):
+            with self.subTest(state=state):
+                self.get.return_value = resp([evt(7, 'completed'), evt(8, state)])
+                self.assertEqual(m.fetch_trajectory_once('k', 'a', 8), ([], 8, False))
+
+    def test_fetch_new_parts(self):
+        parts = [evt(9, part='a'), evt(9, part='b')]
+        self.get.return_value = resp([evt(8, 'failed'), *parts])
+        self.assertEqual(m.fetch_trajectory_once('k', 'a', 8), (parts, 9, False))
+        self.get.return_value = resp([evt(8, 'failed'), evt(9, 'completed')])
+        self.assertEqual(m.fetch_trajectory_once('k', 'a', 8), ([evt(9, 'completed')], 9, True))
+
+    def test_poll_keeps_late_parts_with_same_id(self):
+        first, second = evt(9, part='a'), evt(9, part='b')
+        done = evt(10, 'completed')
+        self.get.side_effect = [resp([first]), resp([first, second, done])]
+        with patch.object(m.time, 'sleep'):
+            m.poll_trajectory('k', 'a', last_event_id=8)
+        self.assertEqual(list(map(json.loads, self.stdout.getvalue().splitlines())), [first, second, done])
+
     def test_failed(self):
         self.get.return_value = resp([evt(1, 'failed', False)])
         m.chat_stream('k', 'web')
@@ -192,13 +222,14 @@ class QwenWorkFlowTests(unittest.TestCase):
             m._validate_download_url('https://example.invalid/')
 
     def test_fixed(self):
-        self.assertEqual(m.auth_headers('k')['User-Agent'], 'miaoda-app-builder/qwenwork-1.1.5')
+        self.assertEqual(m.auth_headers('k')['User-Agent'], 'miaoda-app-builder/qwenwork-1.1.6')
         with self.assertRaises(RuntimeError):
             m._API.request('GET', 'https://example.invalid/')
-        with patch.object(requests.Session, 'request', return_value=Mock(status_code=302)) as http:
+        with patch.object(m, '_open_with', return_value=Mock(status_code=302)) as http:
             with self.assertRaises(RuntimeError):
                 m._API.request('GET', m.API_BASE_URL)
-            self.assertFalse(http.call_args.kwargs['allow_redirects'])
+            http.assert_called_once_with(m._API_OPENER, unittest.mock.ANY, None)
+            http.return_value.close.assert_called_once()
 
     def test_status(self):
         with self.assertRaises(RuntimeError):
